@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-30T22:18:08.175083+05:30 by Eclipse SUMO sumo 1.28.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="network_tls.net.xml"/>
+        <route-files value="ambulance_only.rou.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="ambulance_tripinfo.xml"/>
+    </output>
+
+    <time>
+        <end value="200"/>
+    </time>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="ambulance0" depart="50.00" departLane="B2B1_0" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="120.00" arrivalLane="A0A1_0" arrivalPos="83.20" arrivalSpeed="13.00" duration="70.00" routeLength="352.11" waitingTime="30.00" waitingCount="1" stopTime="0.00" timeLoss="43.91" rerouteNo="0" devices="tripinfo_ambulance0" vType="ambulance" speedFactor="1.00" vaporized=""/>
+</tripinfos>

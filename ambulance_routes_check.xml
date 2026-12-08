@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-30T22:11:27.578386+05:30 by Eclipse SUMO sumo 1.28.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="network_tls.net.xml"/>
+        <route-files value="routes_heavy.rou.xml,ambulance_only.rou.xml"/>
+    </input>
+
+    <output>
+        <vehroute-output value="ambulance_routes_check.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="200"/>
+    </time>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="13" depart="2.00" arrival="8.00">
+        <route edges="A1A0"/>
+    </vehicle>
+
+    <vehicle id="79" depart="12.00" arrival="18.00">
+        <route edges="A2A1"/>
+    </vehicle>
+
+    <vehicle id="44" depart="7.00" arrival="22.00">
+        <route edges="A1A0 A0B0"/>
+    </vehicle>
+
+    <vehicle id="47" depart="8.00" arrival="24.00">
+        <route edges="A0B0 B0C0"/>
+    </vehicle>
+
+    <vehicle id="52" depart="8.00" arrival="24.00">
+        <route edges="A2B2 B2B1"/>
+    </vehicle>
+
+    <vehicle id="119" depart="19.00" arrival="25.00">
+        <route edges="B2A2"/>
+    </vehicle>
+
+    <vehicle id="130" depart="20.00" arrival="27.00">
+        <route edges="C1C2"/>
+    </vehicle>
+
+    <vehicle id="66" depart="10.00" arrival="28.00">
+        <route edges="C1C2 C2B2"/>
+    </vehicle>
+
+    <vehicle id="99" depart="15.00" arrival="28.00">
+        <route edges="C2C1 C1C0"/>
+    </vehicle>
+
+    <vehicle id="16" depart="3.00" arrival="32.00">
+        <route edges="B1B2 B2C2 C2C1"/>
+    </vehicle>
+
+    <vehicle id="117" depart="18.00" arrival="32.00">
+        <route edges="A2A1 A1A0"/>
+    </vehicle>
+
+    <vehicle id="0" depart="0.00" arrival="34.00">
+        <route edges="B2B1 B1B0 B0A0 A0A1"/>
+    </vehicle>
+
+    <vehicle id="2" depart="1.00" arrival="34.00">
+        <route edges="C0B0 B0B1 B1B2 B2C2"/>
+    </vehicle>
+
+    <vehicle id="106" depart="20.00" arrival="34.00">
+        <route edges="B1A1"/>
+    </vehicle>
+
+    <vehicle id="152" depart="28.00" arrival="34.00">
+        <route edges="A1A2"/>
+    </vehicle>
+
+    <vehicle id="167" depart="30.00" arrival="36.00">
+        <route edges="C1C0"/>
+    </vehicle>
+
+    <vehicle id="1" depart="1.00" arrival="37.00">
+        <route edges="A2B2 B2A2 A2A1"/>
+    </vehicle>
+
+    <vehicle id="157" depart="24.00" arrival="37.00">
+        <route edges="C0C1 C1C2"/>
+    </vehicle>
+
+    <vehicle id="3" depart="1.00" arrival="38.00">
+        <route edges="C1C2 C2B2 B2A2 A2A1 A1A0"/>
+    </vehicle>
+
+    <vehicle id="68" depart="11.00" arrival="39.00">
+        <route edges="A0B0 B0C0 C0C1"/>
+    </vehicle>
+
+    <vehicle id="49" depart="21.00" arrival="40.00">
+        <route edges="C2C1 C1C0"/>
+    </vehicle>
+
+    <vehicle id="156" depart="27.00" arrival="40.00">
+        <route edges="A2A1 A1A0"/>
+    </vehicle>
+
+    <vehicle id="214" depart="33.00" arrival="41.00">
+        <route edges="C0C1"/>
+    </vehicle>
+
+    <vehicle id="11" depart="2.00" arrival="42.00">
+        <route edges="B0B1 B1A1 A1A2"/>
+    </vehicle>
+
+    <vehicle id="245" depart="37.00" arrival="43.00">
+        <route edges="A2A1"/>
+    </vehicle>
+
+    <vehicle id="100" depart="17.00" arrival="46.00">
+        <route edges="C2C1 C1C2 C2B2"/>
+    </vehicle>
+
+    <vehicle id="59" depart="9.00" arrival="47.00">
+        <route edges="B2A2 A2A1 A1A2"/>
+    </vehicle>
+
+    <vehicle id="71" depart="12.00" arrival="48.00">
+        <route edges="A2B2 B2C2 C2C1 C1C0"/>
+    </vehicle>
+
+    <vehicle id="169" depart="28.00" arrival="49.00">
+        <route edges="B1B0 B0A0"/>
+    </vehicle>
+
+    <vehicle id="6" depart="1.00" arrival="50.00">
+        <route edges="A0A1 A1B1"/>
+    </vehicle>
+
+    <vehicle id="118" depart="18.00" arrival="51.00">
+        <route edges="C1C2 C2B2 B2A2 A2A1"/>
+    </vehicle>
+
+    <vehicle id="123" depart="20.00" arrival="51.00">
+        <route edges="A2A1 A1A0 A0B0 B0C0"/>
+    </vehicle>
+
+    <vehicle id="220" depart="34.00" arrival="51.00">
+        <route edges="B2C2 C2C1"/>
+    </vehicle>
+
+    <vehicle id="70" depart="11.00" arrival="52.00">
+        <route edges="B1B0 B0B1 B1C1"/>
+    </vehicle>
+
+    <vehicle id="134" depart="21.00" arrival="52.00">
+        <route edges="B2B1 B1B0 B0A0 A0A1"/>
+    </vehicle>
+
+    <vehicle id="42" depart="7.00" arrival="53.00">
+        <route edges="B0C0 C0C1 C1C2 C2B2 B2A2 A2A1"/>
+    </vehicle>
+
+    <vehicle id="149" depart="23.00" arrival="53.00">
+        <route edges="A0B0 B0C0 C0C1 C1C2"/>
+    </vehicle>
+
+    <vehicle id="264" depart="40.00" arrival="53.00">
+        <route edges="A0A1 A1A2"/>
+    </vehicle>
+
+    <vehicle id="19" depart="5.00" arrival="55.00">
+        <route edges="C1C0 C0B0 B0B1 B1C1"/>
+    </vehicle>
+
+    <vehicle id="90" depart="19.00" arrival="55.00">
+        <route edges="C0B0 B0B1 B1B2 B2C2"/>
+    </vehicle>
+
+    <vehicle id="113" depart="18.00" arrival="55.00">
+        <route edges="B1B2 B2C2 C2C1 C1C0"/>
+    </vehicle>
+
+    <vehicle id="155" depart="24.00" arrival="55.00">
+        <route edges="C1C2 C2B2 B2A2 A2A1"/>
+    </vehicle>
+
+    <vehicle id="180" depart="28.00" arrival="55.00">
+        <route edges="C0B0 B0A0"/>
+    </vehicle>
+
+    <vehicle id="254" depart="39.00" arrival="55.00">
+        <route edges="A0B0 B0C0"/>
+    </vehicle>
+
+    <vehicle id="95" depart="15.00" arrival="56.00">
+        <route edges="B1A1 A1A2 A2B2"/>
+    </vehicle>
+
+    <vehicle id="194" depart="37.00" arrival="57.00">
+        <route edges="C2B2 B2C2"/>
+    </vehicle>
+
+    <vehicle id="65" depart="10.00" arrival="58.00">
+        <route edges="B0A0 A0A1 A1A0 A0B0"/>
+    </vehicle>
+
+    <vehicle id="7" depart="2.00" arrival="60.00">
+        <route edges="B2B1 B1C1"/>
+    </vehicle>
+
+    <vehicle id="107" depart="27.00" arrival="60.00">
+        <route edges="C2B2 B2C2 C2C1"/>
+    </vehicle>
+
+    <vehicle id="195" depart="33.00" arrival="60.00">
+        <route edges="C1C2 C2B2 B2A2"/>
+    </vehicle>
+
+    <vehicle id="36" depart="6.00" arrival="61.00">
+        <route edges="C1C2 C2B2 B2B1 B1B0 B0A0"/>
+    </vehicle>
+
+    <vehicle id="46" depart="7.00" arrival="62.00">
+        <route edges="C1B1 B1A1"/>
+    </vehicle>
+
+    <vehicle id="144" depart="22.00" arrival="62.00">
+        <route edges="B1A1 A1A2 A2B2"/>
+    </vehicle>
+
+    <vehicle id="10" depart="2.00" arrival="63.00">
+        <route edges="C1B1 B1B2 B2C2"/>
+    </vehicle>
+
+    <vehicle id="108" depart="17.00" arrival="63.00">
+        <route edges="B1C1 C1C0 C0B0"/>
+    </vehicle>
+
+    <vehicle id="222" depart="35.00" arrival="63.00">
+        <route edges="C1C2 C2B2 B2A2"/>
+    </vehicle>
+
+    <vehicle id="114" depart="19.00" arrival="64.00">
+        <route edges="A1A2 A2B2 B2C2 C2C1"/>
+    </vehicle>
+
+    <vehicle id="141" depart="23.00" arrival="64.00">
+        <route edges="B2B1 B1A1 A1A2 A2B2"/>
+    </vehicle>
+
+    <vehicle id="188" depart="31.00" arrival="64.00">
+        <route edges="B2B1 B1B0 B0A0"/>
+    </vehicle>
+
+    <vehicle id="176" depart="29.00" arrival="65.00">
+        <route edges="C2B2 B2A2 A2A1 A1A0"/>
+    </vehicle>
+
+    <vehicle id="127" depart="56.00" arrival="67.00">
+        <route edges="C2C1"/>
+    </vehicle>
+
+    <vehicle id="131" depart="22.00" arrival="68.00">
+        <route edges="B0B1 B1A1 A1A2"/>
+    </vehicle>
+
+    <vehicle id="73" depart="11.00" arrival="70.00">
+        <route edges="B1B2 B2C2 C2C1 C1C0 C0B0"/>
+    </vehicle>
+
+    <vehicle id="158" depart="24.00" arrival="70.00">
+        <route edges="B0C0 C0C1 C1C2 C2B2 B2A2"/>
+    </vehicle>
+
+    <vehicle id="124" depart="19.00" arrival="73.00">
+        <route edges="B2C2 C2C1 C1C0 C0B0 B0A0"/>
+    </vehicle>
+
+    <vehicle id="185" depart="28.00" arrival="74.00">
+        <route edges="B1B2 B2C2 C2C1 C1C0 C0B0"/>
+    </vehicle>
+
+    <vehicle id="249" depart="38.00" arrival="74.00">
+        <route edges="B1B0 B0A0 A0A1 A1A2"/>
+    </vehicle>
+
+    <vehicle id="60" depart="9.00" arrival="75.00">
+        <route edges="C0C1 C1B1 B1B2"/>
+    </vehicle>
+
+    <vehicle id="86" depart="13.00" arrival="75.00">
+        <route edges="B1B0 B0C0 C0C1"/>
+    </vehicle>
+
+    <vehicle id="140" depart="21.00" arrival="75.00">
+        <route edges="C0B0 B0A0 A0A1 A1B1"/>
+    </vehicle>
+
+    <vehicle id="111" depart="19.00" arrival="77.00">
+        <route edges="B1C1 C1C0 C0B0"/>
+    </vehicle>
+
+    <vehicle id="28" depart="5.00" arrival="80.00">
+        <route edges="A1B1 B1C1 C1C0 C0B0"/>
+    </vehicle>
+
+    <vehicle id="32" depart="5.00" arrival="80.00">
+        <route edges="C1C0 C0B0 B0C0 C0C1"/>
+    </vehicle>
+
+    <vehicle id="43" depart="7.00" arrival="80.00">
+        <route edges="C2C1 C1B1 B1B2"/>
+    </vehicle>
+
+    <vehicle id="21" depart="5.00" arrival="82.00">
+        <route edges="A2A1 A1A2 A2B2"/>
+    </vehicle>
+
+    <vehicle id="48" depart="9.00" arrival="82.00">
+        <route edges="C2C1 C1B1 B1B2"/>
+    </vehicle>
+
+    <vehicle id="190" depart="55.00" arrival="82.00">
+        <route edges="C0B0 B0A0"/>
+    </vehicle>
+
+    <vehicle id="74" depart="12.00" arrival="83.00">
+        <route edges="A1B1 B1B0 B0A0"/>
+    </vehicle>
+
+    <vehicle id="61" depart="11.00" arrival="84.00">
+        <route edges="C0C1 C1B1 B1B2"/>
+    </vehicle>
+
+    <vehicle id="146" depart="24.00" arrival="85.00">
+        <route edges="B2B1 B1A1 A1A2 A2B2"/>
+    </vehicle>
+
+    <vehicle id="31" depart="5.00" arrival="86.00">
+        <route edges="B1C1 C1B1 B1B2 B2C2"/>
+    </vehicle>
+
+    <vehicle id="51" depart="8.00" arrival="86.00">
+        <route edges="B2C2 C2C1 C1B1 B1B2"/>
+    </vehicle>
+
+    <vehicle id="62" depart="10.00" arrival="86.00">
+        <route edges="A0A1 A1B1 B1B0 B0A0"/>
+    </vehicle>
+
+    <vehicle id="171" depart="57.00" arrival="86.00">
+        <route edges="A0A1 A1B1"/>
+    </vehicle>
+
+    <vehicle id="15" depart="4.00" arrival="87.00">
+        <route edges="C1B1 B1C1 C1C0 C0B0"/>
+    </vehicle>
+
+    <vehicle id="101" depart="16.00" arrival="87.00">
+        <route edges="C1C0 C0B0 B0A0 A0A1 A1A2"/>
+    </vehicle>
+
+    <vehicle id="226" depart="34.00" arrival="87.00">
+        <route edges="B1B0 B0A0 A0A1 A1A2 A2B2"/>
+    </vehicle>
+
+    <vehicle id="9" depart="2.00" arrival="88.00">
+        <route edges="C1B1 B1B0 B0A0 A0A1"/>
+    </vehicle>
+
+    <vehicle id="139" depart="21.00" arrival="89.00">
+        <route edges="A2B2 B2A2"/>
+    </vehicle>
+
+    <vehicle id="196" depart="41.00" arrival="90.00">
+        <route edges="B0A0 A0A1 A1B1 B1C1"/>
+    </vehicle>
+
+    <vehicle id="239" depart="36.00" arrival="90.00">
+        <route edges="C1C0 C0B0 B0C0 C0C1"/>
+    </vehicle>
+
+    <vehicle id="34" depart="6.00" arrival="91.00">
+        <route edges="B0A0 A0A1 A1A2 A2B2"/>
+    </vehicle>
+
+    <vehicle id="50" depart="8.00" arrival="91.00">
+        <route edges="A0A1 A1B1 B1C1 C1C0 C0B0"/>
+    </vehicle>
+
+    <vehicle id="122" depart="24.00" arrival="92.00">
+        <route edges="A1B1 B1C1 C1C0 C0B0"/>
+    </vehicle>
+
+    <vehicle id="197" depart="64.00" arrival="93.00">
+        <route edges="A0A1 A1A2 A2B2"/>
+    </vehicle>
+
+    <vehicle id="172" depart="27.00" arrival="95.00">
+        <route edges="B0A0 A0A1 A1B1 B1C1 C1C0"/>
+    </vehicle>
+
+    <vehicle id="33" depart="7.00" arrival="97.00">
+        <route edges="A2A1 A1B1 B1B0 B0A0 A0A1"/>
+    </vehicle>
+
+    <vehicle id="189" depart="29.00" arrival="97.00">
+        <route edges="B0A0 A0A1 A1B1 B1C1 C1C0"/>
+    </vehicle>
+
+    <vehicle id="39" depart="6.00" arrival="99.00">
+        <route edges="A2B2 B2A2 A2A1"/>
+    </vehicle>
+
+    <vehicle id="183" depart="36.00" arrival="100.00">
+        <route edges="A2B2 B2C2 C2C1 C1C0 C0B0"/>
+    </vehicle>
+
+    <vehicle id="265" depart="46.00" arrival="105.00">
+        <route edges="A1A2 A2B2 B2C2"/>
+    </vehicle>
+
+    <vehicle id="162" depart="55.00" arrival="116.00">
+        <route edges="A0A1 A1B1 B1C1 C1C0 C0B0"/>
+    </vehicle>
+
+</routes>

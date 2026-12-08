@@ -1,0 +1,10 @@
+
+<routes>
+    <vType id="ambulance" vClass="emergency" color="1,0,0"
+           accel="2.6" decel="4.5" maxSpeed="25"
+           length="5" minGap="2.5"/>
+
+    <vehicle id="ambulance0" type="ambulance" depart="50.00">
+        <route edges="B2B1 B1B0 B0A0 A0A1"/>
+    </vehicle>
+</routes>

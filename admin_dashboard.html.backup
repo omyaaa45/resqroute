@@ -1,0 +1,2015 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResQRoute | Admin Dashboard</title>
+
+<style>
+:root {
+    --primary: #2386B0;
+    --dark: #123D5B;
+    --light: #EAF6FA;
+    --pale: #DDF1F7;
+    --bg: #F1F7FA;
+    --white: #FFFFFF;
+    --text: #24465B;
+    --muted: #718797;
+    --border: #DCEAF0;
+
+    --signal-green: #239B68;
+    --signal-yellow: #E6A23C;
+    --signal-red: #D9534F;
+
+    --shadow: 0 5px 20px rgba(18,61,91,.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 25px 16px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    box-shadow: 4px 0 22px rgba(18,61,91,.07);
+    z-index: 10;
+}
+
+.logo {
+    color: var(--dark);
+    font-size: 27px;
+    font-weight: bold;
+    padding: 8px 12px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.sidebar small {
+    display: block;
+    color: var(--muted);
+    padding: 5px 12px 25px;
+}
+
+.menu-title {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: bold;
+    padding: 15px 12px 9px;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    display: block;
+    text-decoration: none;
+    color: var(--text);
+    padding: 13px 14px;
+    border-radius: 9px;
+    margin: 4px 0;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: var(--light);
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.nav-link:hover {
+    transform: translateX(4px);
+}
+
+.logout-btn {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: white;
+    color: #B33D3D;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 25px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.logout-btn:hover {
+    background: #FFF1F1;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 25px 32px;
+}
+
+/* TOPBAR */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 18px 22px;
+    border-radius: 13px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+}
+
+.topbar h2 {
+    color: var(--dark);
+    font-size: 21px;
+}
+
+.admin-info {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.admin-info strong {
+    color: var(--dark);
+}
+
+/* PAGE SECTIONS */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: pageAppear .35s ease;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-heading {
+    margin-bottom: 22px;
+}
+
+.page-heading h1 {
+    color: var(--dark);
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: .3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(18,61,91,.12);
+}
+
+.stat-card:nth-child(2) {
+    border-top-color: var(--signal-yellow);
+}
+
+.stat-card:nth-child(3) {
+    border-top-color: var(--signal-green);
+}
+
+.stat-card:nth-child(4) {
+    border-top-color: var(--dark);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    color: var(--dark);
+}
+
+.stat-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+/* CONTENT CARDS */
+
+.content-card {
+    background: var(--white);
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.content-card h3 {
+    color: var(--dark);
+    margin-bottom: 18px;
+    font-size: 17px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.info-box {
+    background: var(--light);
+    padding: 19px;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.info-box:hover {
+    background: var(--pale);
+    transform: translateY(-3px);
+}
+
+.info-box h4 {
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.info-box p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: var(--pale);
+    color: var(--dark);
+}
+
+/* DASHBOARD ANALYTICS */
+
+.analytics-layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 20px;
+    margin: 22px 0;
+}
+
+.analytics-side {
+    display: grid;
+    gap: 14px;
+}
+
+.metric-tile {
+    padding: 20px;
+    border-radius: 12px;
+    color: white;
+    min-height: 112px;
+    box-shadow: var(--shadow);
+    transition: .3s;
+}
+
+.metric-tile:hover {
+    transform: translateY(-4px);
+}
+
+.metric-tile.navy {
+    background: var(--dark);
+}
+
+.metric-tile.blue {
+    background: var(--primary);
+}
+
+.metric-tile.green {
+    background: var(--signal-green);
+}
+
+.metric-tile.ice {
+    background: var(--light);
+    color: var(--dark);
+    border: 1px solid var(--border);
+}
+
+.metric-tile p {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.metric-tile h2 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.metric-tile small {
+    font-size: 11px;
+    opacity: .9;
+}
+
+.analytics-main {
+    min-width: 0;
+}
+
+.analytics-chart,
+.analysis-panel,
+.visual-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+.analytics-chart h3,
+.analysis-panel h3,
+.visual-card h3 {
+    color: var(--dark);
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+.chart-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.traffic-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.traffic-line {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: trafficDraw 2.5s ease forwards;
+}
+
+.traffic-area {
+    fill: rgba(35,134,176,.13);
+    opacity: 0;
+    animation: areaAppear 1.2s ease 1s forwards;
+}
+
+@keyframes trafficDraw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes areaAppear {
+    to {
+        opacity: 1;
+    }
+}
+
+/* CIRCULAR INDICATORS */
+
+.dashboard-visuals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 22px 0;
+}
+
+.circle-group {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 15px 0;
+}
+
+.circle-item {
+    text-align: center;
+}
+
+.progress-circle {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--primary) 0deg,
+        var(--pale) 0deg
+    );
+    display: grid;
+    place-items: center;
+    position: relative;
+    animation: circleReveal 1.2s ease;
+}
+
+.progress-circle::before {
+    content: "";
+    position: absolute;
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: white;
+}
+
+.circle-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: var(--dark);
+}
+
+.circle-inner strong {
+    display: block;
+    font-size: 22px;
+}
+
+.circle-inner small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.circle-item p {
+    margin-top: 12px;
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+@keyframes circleReveal {
+    from {
+        transform: rotate(-90deg) scale(.65);
+        opacity: 0;
+    }
+    to {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+    }
+}
+
+/* TRAFFIC SIGNAL DISPLAY */
+
+.signal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-top: 15px;
+}
+
+.signal-card {
+    background: #F8FBFD;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 19px 10px;
+    text-align: center;
+    transition: .3s;
+}
+
+.signal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.signal-light {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.signal-light.green {
+    background: var(--signal-green);
+    box-shadow: 0 0 13px rgba(35,155,104,.4);
+    animation: greenPulse 2s infinite;
+}
+
+.signal-light.yellow {
+    background: var(--signal-yellow);
+    box-shadow: 0 0 13px rgba(230,162,60,.35);
+    animation: yellowPulse 2s infinite;
+}
+
+.signal-light.red {
+    background: var(--signal-red);
+    box-shadow: 0 0 13px rgba(217,83,79,.35);
+    animation: redPulse 2s infinite;
+}
+
+@keyframes greenPulse {
+    50% { box-shadow: 0 0 19px rgba(35,155,104,.7); }
+}
+
+@keyframes yellowPulse {
+    50% { box-shadow: 0 0 19px rgba(230,162,60,.7); }
+}
+
+@keyframes redPulse {
+    50% { box-shadow: 0 0 19px rgba(217,83,79,.7); }
+}
+
+.signal-card strong {
+    display: block;
+    color: var(--dark);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.signal-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ALERT ANALYSIS */
+
+.analysis-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.analysis-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.analysis-row:last-child {
+    border-bottom: none;
+}
+
+.alert-label {
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.alert-label.low {
+    background: #E4F5EC;
+    color: #18794E;
+}
+
+.alert-label.medium {
+    background: #FFF3DB;
+    color: #996515;
+}
+
+.alert-label.high {
+    background: #FCE8E7;
+    color: #B83232;
+}
+
+.analysis-note {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 14px;
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    text-align: left;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th {
+    background: var(--light);
+    color: var(--dark);
+}
+
+td {
+    color: var(--text);
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    padding: 30px 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* BUTTON */
+
+.primary-btn {
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 10px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background: var(--dark);
+}
+
+/* FOOTER */
+
+.footer {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    padding: 22px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .analytics-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-side {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 850px) {
+    .dashboard-visuals,
+    .analysis-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+}
+
+@media(max-width: 500px) {
+    .stats-grid,
+    .analytics-side {
+        grid-template-columns: 1fr;
+    }
+
+    .signal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .circle-group {
+        gap: 25px;
+    }
+}
+
+/* =========================================
+   RESQROUTE - CLASSIC ROYAL DASHBOARD
+   ========================================= */
+
+:root {
+    --royal-navy: #123D5B;
+    --ocean-blue: #2386B0;
+    --ice-blue: #EAF6FA;
+    --classic-white: #FFFFFF;
+
+    --signal-green: #239B68;
+    --signal-yellow: #E6A23C;
+    --signal-red: #D9534F;
+}
+
+/* Classic page background */
+body {
+    background: #F1F5F8 !important;
+    color: var(--royal-navy);
+}
+
+/* Sidebar */
+.sidebar {
+    background: var(--classic-white);
+    border-right: 1px solid #DCE6ED;
+    box-shadow: 5px 0 22px rgba(18,61,91,0.07);
+}
+
+.logo {
+    color: var(--royal-navy);
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: var(--ocean-blue);
+}
+
+.nav-link {
+    transition: background .3s ease,
+                color .3s ease,
+                transform .3s ease;
+}
+
+.nav-link:hover {
+    background: var(--ice-blue);
+    color: var(--ocean-blue);
+    transform: translateX(6px);
+}
+
+.nav-link.active {
+    background: #DDF1F7;
+    color: var(--royal-navy);
+    border-left: 4px solid var(--ocean-blue);
+}
+
+/* Header */
+.topbar {
+    border-radius: 12px;
+    border: 1px solid #DCE6ED;
+    box-shadow: 0 5px 20px rgba(18,61,91,.06);
+    animation: slideDown .7s ease both;
+}
+
+/* Page entrance */
+.page.active {
+    animation: pageEnter .55s ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Statistics cards */
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    border-top: 4px solid var(--ocean-blue);
+    transition: transform .3s ease,
+                box-shadow .3s ease;
+    animation: cardAppear .7s ease both;
+}
+
+.stat-card:nth-child(2) {
+    border-top-color: var(--signal-yellow);
+    animation-delay: .1s;
+}
+
+.stat-card:nth-child(3) {
+    border-top-color: var(--signal-green);
+    animation-delay: .2s;
+}
+
+.stat-card:nth-child(4) {
+    border-top-color: var(--royal-navy);
+    animation-delay: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 28px rgba(18,61,91,.13);
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Content panels */
+.content-card,
+.visual-card,
+.analysis-panel,
+.analytics-chart {
+    background: var(--classic-white);
+    border: 1px solid #DCE6ED;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px rgba(18,61,91,.05);
+    transition: box-shadow .3s ease,
+                transform .3s ease;
+}
+
+.content-card:hover,
+.visual-card:hover,
+.analysis-panel:hover {
+    box-shadow: 0 10px 25px rgba(18,61,91,.09);
+}
+
+/* Circular indicators */
+.progress-circle {
+    background: conic-gradient(
+        var(--ocean-blue) var(--progress),
+        #DCEAF0 var(--progress)
+    );
+    box-shadow: 0 0 0 5px #F4FAFC,
+                0 7px 18px rgba(35,134,176,.16);
+    animation: circlePop 1s ease both,
+               circleGlow 3s ease-in-out 1s infinite;
+}
+
+@keyframes circlePop {
+    from {
+        opacity: 0;
+        transform: scale(.65) rotate(-90deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes circleGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 5px #F4FAFC,
+                    0 7px 18px rgba(35,134,176,.12);
+    }
+    50% {
+        box-shadow: 0 0 0 8px #EAF6FA,
+                    0 9px 22px rgba(35,134,176,.22);
+    }
+}
+
+/* Traffic graph */
+.chart-area {
+    padding: 10px 0;
+}
+
+.chart-line {
+    stroke: var(--ocean-blue);
+    stroke-width: 3.5;
+    filter: drop-shadow(0 3px 4px rgba(35,134,176,.2));
+}
+
+.chart-line {
+    animation: drawChart 3s ease forwards;
+}
+
+/* Traffic signal cards */
+.signal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.signal-card {
+    background: #F8FBFD;
+    border: 1px solid #DCE6ED;
+    border-radius: 12px;
+    padding: 20px 12px;
+    text-align: center;
+    transition: transform .3s ease,
+                box-shadow .3s ease;
+}
+
+.signal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(18,61,91,.10);
+}
+
+.signal-light {
+    width: 17px;
+    height: 17px;
+    display: inline-block;
+    border-radius: 50%;
+    margin-bottom: 12px;
+}
+
+.signal-light.green {
+    background: var(--signal-green);
+    box-shadow: 0 0 0 5px #E2F4EA;
+    animation: signalPulse 2s infinite;
+}
+
+.signal-light.yellow {
+    background: var(--signal-yellow);
+    box-shadow: 0 0 0 5px #FFF2DA;
+    animation: signalPulse 2s infinite;
+}
+
+.signal-light.red {
+    background: var(--signal-red);
+    box-shadow: 0 0 0 5px #FCE8E7;
+    animation: signalPulse 2s infinite;
+}
+
+@keyframes signalPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.signal-card strong {
+    display: block;
+    color: var(--royal-navy);
+    margin-bottom: 5px;
+}
+
+/* Alert levels */
+.alert-label.low {
+    background: #E2F4EA;
+    color: #18794E;
+}
+
+.alert-label.medium {
+    background: #FFF2DA;
+    color: #996515;
+}
+
+.alert-label.high {
+    background: #FCE8E7;
+    color: #B83232;
+}
+
+/* Green corridor highlight */
+.corridor-highlight {
+    background: linear-gradient(110deg, #E2F4EA, #F5FBF7);
+    border-left: 4px solid var(--signal-green);
+    border-radius: 10px;
+    padding: 18px;
+}
+
+/* Table hover */
+tbody tr {
+    transition: background .25s ease;
+}
+
+tbody tr:hover {
+    background: #F0F8FB;
+}
+
+/* Buttons */
+.primary-btn {
+    background: var(--ocean-blue);
+    transition: all .3s ease;
+}
+
+.primary-btn:hover {
+    background: var(--royal-navy);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(18,61,91,.2);
+}
+
+/* Responsive */
+@media(max-width: 850px) {
+    .signal-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    .signal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Accessibility */
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">ResQ<span>Route</span></div>
+    <small>ADMIN CONTROL PANEL</small>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <a class="nav-link active" onclick="showPage('overview', this)">
+        ▦ Dashboard Overview
+    </a>
+
+    <a class="nav-link" onclick="showPage('requests', this)">
+        🚑 Emergency Requests
+    </a>
+
+    <a class="nav-link" onclick="showPage('ambulances', this)">
+        🚐 Ambulance Details
+    </a>
+
+    <div class="menu-title">TRAFFIC MANAGEMENT</div>
+
+    <a class="nav-link" onclick="showPage('traffic', this)">
+        🚦 Traffic Monitoring
+    </a>
+
+    <a class="nav-link" onclick="showPage('junctions', this)">
+        📍 Junction Management
+    </a>
+
+    <a class="nav-link" onclick="showPage('corridor', this)">
+        🟢 Green Corridor
+    </a>
+
+    <div class="menu-title">ANALYTICS</div>
+
+    <a class="nav-link" onclick="showPage('reports', this)">
+        📊 Reports
+    </a>
+
+    <button class="logout-btn" onclick="logoutAdmin()">
+        Logout
+    </button>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <header class="topbar">
+        <h2>Admin Dashboard</h2>
+
+        <div class="admin-info">
+            Administrator:
+            <strong id="adminName">HUB01</strong>
+        </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="page active">
+
+        <div class="page-heading">
+            <h1>Dashboard Overview</h1>
+            <p>Welcome to the ResQRoute Emergency Traffic Management System.</p>
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Emergency Requests</p>
+                <h2>—</h2>
+                <div class="stat-note">Awaiting database connection</div>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Requests</p>
+                <h2>—</h2>
+                <div class="stat-note">Awaiting database connection</div>
+            </div>
+
+            <div class="stat-card">
+                <p>Active Ambulances</p>
+                <h2>—</h2>
+                <div class="stat-note">Awaiting database connection</div>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed Emergencies</p>
+                <h2>—</h2>
+                <div class="stat-note">Awaiting database connection</div>
+            </div>
+
+        </div>
+
+        <!-- SYSTEM OVERVIEW -->
+        <div class="content-card">
+
+            <h3>System Overview</h3>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <h4>🚑 Emergency Operations</h4>
+                    <p>Review ambulance emergency requests and manage their approval and completion status.</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>🚦 Traffic Monitoring</h4>
+                    <p>Monitor simulated traffic density and signal information from the SUMO traffic simulation.</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>📍 Junction Management</h4>
+                    <p>View junction signal information and monitor traffic conditions along emergency routes.</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>🟢 Green Corridor</h4>
+                    <p>Monitor emergency corridor activation and traffic signal coordination.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CONNECTION STATUS -->
+        <div class="content-card">
+
+            <h3>System Connection Status</h3>
+
+            <p>
+                <span class="status">Firebase: Not checked on this page</span>
+            </p>
+
+            <br>
+
+            <p>
+                <span class="status">SUMO / TraCI: Waiting for live connection</span>
+            </p>
+
+        </div>
+
+        <!-- ANALYTICS DASHBOARD -->
+        <div class="analytics-layout">
+
+            <div class="analytics-side">
+
+                <div class="metric-tile navy">
+                    <p>Emergency Response</p>
+                    <h2>—</h2>
+                    <small>Awaiting request data</small>
+                </div>
+
+                <div class="metric-tile blue">
+                    <p>Traffic Density</p>
+                    <h2>—</h2>
+                    <small>Awaiting SUMO data</small>
+                </div>
+
+                <div class="metric-tile green">
+                    <p>Green Corridor</p>
+                    <h2>—</h2>
+                    <small>Awaiting controller data</small>
+                </div>
+
+                <div class="metric-tile ice">
+                    <p>Traffic Alerts</p>
+                    <h2>—</h2>
+                    <small>Awaiting live analysis</small>
+                </div>
+
+            </div>
+
+            <div class="analytics-main">
+
+                <div class="analytics-chart">
+
+                    <h3>Traffic Density Analysis</h3>
+
+                    <p class="chart-subtitle">
+                        Illustrative graph preview — live readings will come from SUMO / TraCI.
+                    </p>
+
+                    <svg class="traffic-svg"
+                         viewBox="0 0 600 260"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <defs>
+                            <linearGradient id="trafficFill" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#2386B0" stop-opacity=".30"/>
+                                <stop offset="100%" stop-color="#2386B0" stop-opacity=".02"/>
+                            </linearGradient>
+                        </defs>
+
+                        <g stroke="#DCEAF0" stroke-width="1">
+                            <line x1="50" y1="35" x2="575" y2="35"/>
+                            <line x1="50" y1="80" x2="575" y2="80"/>
+                            <line x1="50" y1="125" x2="575" y2="125"/>
+                            <line x1="50" y1="170" x2="575" y2="170"/>
+                            <line x1="50" y1="215" x2="575" y2="215"/>
+                        </g>
+
+                        <g fill="#718797" font-size="11">
+                            <text x="7" y="39">High</text>
+                            <text x="7" y="129">Med</text>
+                            <text x="7" y="219">Low</text>
+                            <text x="50" y="242">Start</text>
+                            <text x="290" y="242">Time</text>
+                            <text x="540" y="242">End</text>
+                        </g>
+
+                        <path
+                            d="M50 175
+                               C95 155 110 115 155 130
+                               S220 185 260 135
+                               S330 65 370 95
+                               S430 155 470 100
+                               S535 65 575 45
+                               L575 215 L50 215 Z"
+                            fill="url(#trafficFill)"
+                            class="traffic-area"/>
+
+                        <path class="traffic-line"
+                            d="M50 175
+                               C95 155 110 115 155 130
+                               S220 185 260 135
+                               S330 65 370 95
+                               S430 155 470 100
+                               S535 65 575 45"/>
+                    </svg>
+
+                    <p class="chart-subtitle">
+                        This is a design preview, not actual traffic data.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CIRCULAR INDICATORS AND SIGNALS -->
+        <div class="dashboard-visuals">
+
+            <div class="visual-card">
+
+                <h3>System Performance Indicators</h3>
+
+                <div class="circle-group">
+
+                    <div class="circle-item">
+                        <div class="progress-circle">
+                            <div class="circle-inner">
+                                <strong>—</strong>
+                                <small>Pending</small>
+                            </div>
+                        </div>
+                        <p>Emergency Response</p>
+                    </div>
+
+                    <div class="circle-item">
+                        <div class="progress-circle">
+                            <div class="circle-inner">
+                                <strong>—</strong>
+                                <small>Pending</small>
+                            </div>
+                        </div>
+                        <p>Traffic Flow</p>
+                    </div>
+
+                    <div class="circle-item">
+                        <div class="progress-circle">
+                            <div class="circle-inner">
+                                <strong>—</strong>
+                                <small>Pending</small>
+                            </div>
+                        </div>
+                        <p>Green Corridor</p>
+                    </div>
+
+                </div>
+
+                <p class="analysis-note">
+                    Actual performance percentages will appear after backend and SUMO integration.
+                </p>
+
+            </div>
+
+            <div class="visual-card">
+
+                <h3>Traffic Signal Colour Guide</h3>
+
+                <div class="signal-grid">
+
+                    <div class="signal-card">
+                        <span class="signal-light green"></span>
+                        <strong>Green</strong>
+                        <small>Low congestion</small>
+                    </div>
+
+                    <div class="signal-card">
+                        <span class="signal-light yellow"></span>
+                        <strong>Yellow</strong>
+                        <small>Moderate congestion</small>
+                    </div>
+
+                    <div class="signal-card">
+                        <span class="signal-light red"></span>
+                        <strong>Red</strong>
+                        <small>High congestion</small>
+                    </div>
+
+                </div>
+
+                <p class="analysis-note">
+                    Colour guide only. Actual signal states will be provided by the traffic controller.
+                </p>
+
+            </div>
+
+        </div>
+
+<!-- ===== TRAFFIC SIGNAL MONITORING ===== -->
+<div class="content-card">
+    <h3>🚦 Traffic Signal Monitoring</h3>
+    <p class="chart-note">
+        Signal status indicators — live SUMO connection pending.
+    </p>
+
+    <div class="signal-grid">
+
+        <div class="signal-card">
+            <span class="signal-light green"></span>
+            <strong>Green Signal</strong>
+            <small>Low congestion indicator</small>
+        </div>
+
+        <div class="signal-card">
+            <span class="signal-light yellow"></span>
+            <strong>Yellow Signal</strong>
+            <small>Moderate congestion indicator</small>
+        </div>
+
+        <div class="signal-card">
+            <span class="signal-light red"></span>
+            <strong>Red Signal</strong>
+            <small>High congestion indicator</small>
+        </div>
+
+    </div>
+</div>
+
+<!-- ===== TRAFFIC ANALYSIS ===== -->
+<div class="analysis-grid">
+
+    <div class="analysis-panel">
+        <h3>📊 Traffic Analysis</h3>
+
+        <div class="analysis-row">
+            <span>Traffic Density</span>
+            <span class="alert-label low">Data Pending</span>
+        </div>
+
+        <div class="analysis-row">
+            <span>Vehicle Flow</span>
+            <span class="alert-label medium">Data Pending</span>
+        </div>
+
+        <div class="analysis-row">
+            <span>Junction Congestion</span>
+            <span class="alert-label high">Data Pending</span>
+        </div>
+
+        <div class="analysis-row">
+            <span>Emergency Route</span>
+            <span class="alert-label low">Awaiting Data</span>
+        </div>
+    </div>
+
+    <div class="analysis-panel">
+        <h3>🟢 Green Corridor Analysis</h3>
+
+        <div class="analysis-row">
+            <span>Corridor Activation</span>
+            <strong>Pending</strong>
+        </div>
+
+        <div class="analysis-row">
+            <span>Ambulance Priority</span>
+            <strong>Pending</strong>
+        </div>
+
+        <div class="analysis-row">
+            <span>Signal Coordination</span>
+            <strong>Pending</strong>
+        </div>
+
+        <div class="analysis-row">
+            <span>SUMO Controller</span>
+            <strong>Not Connected</strong>
+        </div>
+    </div>
+
+</div>
+
+
+
+        <!-- ALERT ANALYSIS -->
+        <div class="analysis-grid">
+
+            <div class="analysis-panel">
+
+                <h3>Traffic Alert Analysis</h3>
+
+                <div class="analysis-row">
+                    <span>Low Traffic Alert</span>
+                    <span class="alert-label low">LOW</span>
+                </div>
+
+                <div class="analysis-row">
+                    <span>Moderate Traffic Alert</span>
+                    <span class="alert-label medium">MEDIUM</span>
+                </div>
+
+                <div class="analysis-row">
+                    <span>High Traffic Alert</span>
+                    <span class="alert-label high">HIGH</span>
+                </div>
+
+                <p class="analysis-note">
+                    These are alert categories for the dashboard design. Actual alert counts will be calculated from SUMO traffic readings.
+                </p>
+
+            </div>
+
+            <div class="analysis-panel">
+
+                <h3>System Analysis</h3>
+
+                <div class="analysis-row">
+                    <span>Firebase Database</span>
+                    <span class="alert-label medium">Not checked</span>
+                </div>
+
+                <div class="analysis-row">
+                    <span>SUMO Simulation</span>
+                    <span class="alert-label medium">Waiting</span>
+                </div>
+
+                <div class="analysis-row">
+                    <span>Python Controller</span>
+                    <span class="alert-label medium">Waiting</span>
+                </div>
+
+                <div class="analysis-row">
+                    <span>Green Corridor</span>
+                    <span class="alert-label low">Not activated</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+   
+<!-- EMERGENCY REQUESTS -->
+<section id="requests" class="page">
+
+    <div class="page-heading">
+        <h1>Emergency Requests</h1>
+        <p>Review and manage emergency requests submitted by ambulance drivers.</p>
+    </div>
+
+    <div class="content-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <h3>All Ambulance Requests</h3>
+
+            <button class="logout-btn"
+                    style="width:auto; padding:10px 18px;"
+                    onclick="loadEmergencyRequests()">
+                ↻ Refresh Requests
+            </button>
+        </div>
+
+        <div id="requestMessage" class="empty-state">
+            Loading emergency requests...
+        </div>
+
+        <div style="overflow-x:auto; margin-top:18px;">
+            <table id="emergencyRequestsTable"
+                   style="width:100%; border-collapse:collapse; display:none;">
+
+                <thead>
+                    <tr>
+                        <th>Ambulance No.</th>
+                        <th>Driver</th>
+                        <th>Emergency</th>
+                        <th>Urgency</th>
+                        <th>Source</th>
+                        <th>Destination</th>
+                        <th>Status</th>
+                        <th>Submitted At</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="emergencyRequestsBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+    <!-- AMBULANCE DETAILS -->
+    <section id="ambulances" class="page">
+
+        <div class="page-heading">
+            <h1>Ambulance Details</h1>
+            <p>View registered ambulance and driver information.</p>
+        </div>
+
+        <div class="content-card">
+            <h3>Registered Ambulances</h3>
+
+            <div class="empty-state">
+                Ambulance information will appear here after connecting the driver database.
+            </div>
+        </div>
+
+    </section>
+
+    <!-- TRAFFIC MONITORING -->
+    <section id="traffic" class="page">
+
+        <div class="page-heading">
+            <h1>Traffic Monitoring</h1>
+            <p>Monitor traffic conditions using the SUMO simulation.</p>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <p>Traffic Density</p>
+                <h2>—</h2>
+                <div class="stat-note">Waiting for SUMO data</div>
+            </div>
+
+            <div class="stat-card">
+                <p>Vehicles in Network</p>
+                <h2>—</h2>
+                <div class="stat-note">Waiting for SUMO data</div>
+            </div>
+
+            <div class="stat-card">
+                <p>Congested Junctions</p>
+                <h2>—</h2>
+                <div class="stat-note">Waiting for SUMO data</div>
+            </div>
+
+            <div class="stat-card">
+                <p>Simulation Status</p>
+                <h2>—</h2>
+                <div class="stat-note">Connection not verified</div>
+            </div>
+
+        </div>
+
+        <div class="content-card">
+            <h3>Traffic Network Status</h3>
+
+            <div class="empty-state">
+                Live traffic information will appear here after connecting the SUMO and TraCI controller.
+            </div>
+        </div>
+
+    </section>
+
+    <!-- JUNCTION MANAGEMENT -->
+    <section id="junctions" class="page">
+
+        <div class="page-heading">
+            <h1>Junction Management</h1>
+            <p>Monitor traffic signals at junctions on the ambulance route.</p>
+        </div>
+
+        <div class="content-card">
+            <h3>Junction Signal Status</h3>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Junction ID</th>
+                            <th>Traffic Density</th>
+                            <th>Signal Status</th>
+                            <th>Connection</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td colspan="4" class="empty-state">
+                                Waiting for SUMO junction data.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- GREEN CORRIDOR -->
+    <section id="corridor" class="page">
+
+        <div class="page-heading">
+            <h1>Green Corridor Management</h1>
+            <p>Monitor emergency route signal coordination.</p>
+        </div>
+
+        <div class="content-card">
+            <h3>Green Corridor Status</h3>
+
+            <div class="info-box">
+                <h4>Current Status</h4>
+                <p>
+                    Not activated / awaiting emergency request approval and SUMO controller integration.
+                </p>
+            </div>
+
+            <br>
+
+            <div class="empty-state">
+                Corridor activation controls will be connected to the Python Traffic Controller in the next integration step.
+            </div>
+        </div>
+
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports" class="page">
+
+        <div class="page-heading">
+            <h1>Reports and Analytics</h1>
+            <p>Review emergency operations and traffic management reports.</p>
+        </div>
+
+        <div class="content-card">
+            <h3>System Reports</h3>
+
+            <div class="empty-state">
+                Emergency response and traffic simulation reports will appear here after database and SUMO integration.
+            </div>
+        </div>
+
+    </section>
+
+    <div class="footer">
+        © 2026 ResQRoute | Intelligent Emergency Traffic Management System
+    </div>
+
+</main>
+</div>
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function showPage(pageId, clickedLink) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.remove("active");
+    });
+
+    const selectedPage = document.getElementById(pageId);
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+
+    if (clickedLink) {
+        clickedLink.classList.add("active");
+    }
+
+    const titles = {
+        overview: "Dashboard Overview",
+        requests: "Emergency Requests",
+        ambulances: "Ambulance Details",
+        traffic: "Traffic Monitoring",
+        junctions: "Junction Management",
+        corridor: "Green Corridor",
+        reports: "Reports and Analytics"
+    };
+
+    document.querySelector(".topbar h2").textContent =
+        titles[pageId] || "Admin Dashboard";
+
+    // Load Firebase requests when Emergency Requests is opened
+    if (pageId === "requests") {
+        loadEmergencyRequests();
+    }
+}
+
+/* ADMIN LOGOUT */
+
+async function logoutAdmin() {
+
+    if (!confirm("Are you sure you want to logout?")) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/api/admin/logout", {
+            method: "POST"
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+            window.location.href = "/admin/login";
+        } else {
+            alert(result.message || "Logout failed.");
+        }
+
+    } catch (error) {
+        alert("Unable to connect to the server.");
+    }
+}
+
+async function loadEmergencyRequests() {
+
+    const message = document.getElementById("requestMessage");
+    const table = document.getElementById("emergencyRequestsTable");
+    const tableBody = document.getElementById("emergencyRequestsBody");
+
+    message.textContent = "Loading emergency requests...";
+    message.style.display = "block";
+    table.style.display = "none";
+    tableBody.replaceChildren();
+
+    try {
+        const response = await fetch("/api/admin/emergency-requests", {
+            method: "GET",
+            credentials: "same-origin"
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Unable to load requests.");
+        }
+
+        const requests = result.requests || [];
+
+        if (requests.length === 0) {
+            message.textContent = "No emergency requests found in Firebase.";
+            return;
+        }
+
+        requests.forEach(request => {
+
+            const row = document.createElement("tr");
+
+            const values = [
+                request.ambulanceNo,
+                request.driverName || request.driverUsername,
+                request.condition,
+                request.urgency,
+                request.source,
+                request.destination,
+                request.status,
+                request.createdAt
+                    ? new Date(request.createdAt).toLocaleString()
+                    : "Not available"
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                if (value && String(value).includes("Approved")) {
+    cell.textContent = "✓ " + value;
+    cell.style.color = "#198754";
+    cell.style.fontWeight = "bold";
+} else if (value && String(value).includes("Rejected")) {
+    cell.textContent = "✕ " + value;
+    cell.style.color = "#dc3545";
+    cell.style.fontWeight = "bold";
+} else {
+    cell.textContent = value || "N/A";
+}
+                cell.style.padding = "12px";
+                cell.style.borderBottom = "1px solid #DCEAF0";
+                row.appendChild(cell);
+            });
+const currentStatus = String(request.status || "").toLowerCase();
+
+const actionCell = document.createElement("td");
+actionCell.style.padding = "12px";
+actionCell.style.whiteSpace = "nowrap";
+
+if (currentStatus.includes("approved")) {
+
+    const completeBtn = document.createElement("button");
+    completeBtn.textContent = "✓ Complete";
+    completeBtn.style.cssText =
+        "background:#198754;color:white;border:none;padding:8px 12px;border-radius:5px;cursor:pointer;margin:3px;";
+
+    completeBtn.onclick = () =>
+        updateEmergencyRequestStatus(request.id, "completed");
+
+    actionCell.appendChild(completeBtn);
+
+} else if (currentStatus.includes("rejected")) {
+
+    const label = document.createElement("span");
+    label.textContent = "✕ Request Rejected";
+    label.style.color = "#dc3545";
+    label.style.fontWeight = "bold";
+
+    actionCell.appendChild(label);
+
+} else if (currentStatus.includes("completed")) {
+
+    const label = document.createElement("span");
+    label.textContent = "✓ Request Completed";
+    label.style.color = "#198754";
+    label.style.fontWeight = "bold";
+
+    actionCell.appendChild(label);
+
+} else {
+
+    const approveBtn = document.createElement("button");
+    approveBtn.textContent = "Approve";
+    approveBtn.style.cssText =
+        "background:#2386B0;color:white;border:none;padding:8px 12px;border-radius:5px;cursor:pointer;margin:3px;";
+
+    approveBtn.onclick = () =>
+        updateEmergencyRequestStatus(request.id, "approved");
+
+    const rejectBtn = document.createElement("button");
+    rejectBtn.textContent = "Reject";
+    rejectBtn.style.cssText =
+        "background:#dc3545;color:white;border:none;padding:8px 12px;border-radius:5px;cursor:pointer;margin:3px;";
+
+    rejectBtn.onclick = () =>
+        updateEmergencyRequestStatus(request.id, "rejected");
+
+    actionCell.appendChild(approveBtn);
+    actionCell.appendChild(rejectBtn);
+}
+
+row.appendChild(actionCell);
+
+
+
+            tableBody.appendChild(row);
+        });
+
+        message.style.display = "none";
+        table.style.display = "table";
+
+    } catch (error) {
+        message.textContent = "Error loading requests: " + error.message;
+        message.style.display = "block";
+        console.error("Emergency requests error:", error);
+    }
+}
+
+async function updateEmergencyRequestStatus(requestId, status) {
+
+    const action = status === "approved" ? "approve" : "reject";
+
+    if (!confirm(`Are you sure you want to ${action} this emergency request?`)) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `/api/admin/emergency-requests/${encodeURIComponent(requestId)}/status`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin",
+                body: JSON.stringify({ status: status })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Status update failed.");
+        }
+
+        alert(result.message);
+        loadEmergencyRequests();
+
+    } catch (error) {
+        alert("Error: " + error.message);
+        console.error(error);
+    }
+}
+
+</script>
+
+</body>
+</html>
