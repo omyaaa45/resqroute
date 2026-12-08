@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResQRoute - Emergency Traffic Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>ResQRoute</h1>
+        <p>Intelligent Traffic Management & Emergency Green Corridor System</p>
+    </header>
+
+    <main class="container">
+        <h2>Welcome to ResQRoute</h2>
+        <p>Choose your dashboard to continue.</p>
+
+        <div class="dashboard-options">
+            <a href="/user" class="dashboard-card">
+                <h3>User Dashboard</h3>
+                <p>Request emergency ambulance assistance.</p>
+            </a>
+
+            <a href="/admin" class="dashboard-card">
+                <h3>Admin Dashboard</h3>
+                <p>Manage emergency requests and traffic signals.</p>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>ResQRoute | Emergency Green Corridor System</p>
+    </footer>
+
+</body>
+</html>

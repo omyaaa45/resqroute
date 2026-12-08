@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf5fb">
+<title>ResQRoute | Emergency Response</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESQROUTE FOOTER */
+
+.resq-footer {
+    background: #17191e;
+    color: #ffffff;
+    padding: 55px 7% 20px;
+    margin-top: 50px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.resq-footer-container {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.3fr 1.5fr 1fr;
+    gap: 45px;
+}
+
+.resq-footer-brand h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 18px;
+}
+
+.resq-footer-brand h2 span {
+    color: #ff653b;
+}
+
+.resq-footer-brand p {
+    color: #b9bbc2;
+    line-height: 1.8;
+    font-size: 14px;
+    max-width: 330px;
+}
+
+.resq-social-links {
+    display: flex;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.resq-social-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: bold;
+    border: 1px solid #555;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.resq-social-links a:hover {
+    background: #ff653b;
+    border-color: #ff653b;
+}
+
+.resq-footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.resq-footer h3 {
+    font-size: 17px;
+    margin: 5px 0 25px;
+    color: #ffffff;
+}
+
+.resq-link-column {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.resq-link-column a {
+    color: #b9bbc2;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.resq-link-column a:hover {
+    color: #ff653b;
+    padding-left: 4px;
+}
+
+.resq-footer-contact p {
+    color: #b9bbc2;
+    font-size: 14px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow-wrap: anywhere;
+}
+
+.resq-footer-contact p span {
+    color: #ff653b;
+    font-size: 20px;
+}
+
+.resq-footer-bottom {
+    grid-column: 1 / -1;
+    border-top: 1px solid #393b42;
+    margin-top: 20px;
+    padding-top: 22px;
+    text-align: center;
+}
+
+.resq-footer-bottom p {
+    color: #92949c;
+    font-size: 12px;
+}
+
+.resq-footer-bottom span {
+    color: #ff653b;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+    .resq-footer {
+        padding: 40px 25px 18px;
+    }
+
+    .resq-footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .resq-footer-links {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .resq-footer-brand h2 {
+        font-size: 27px;
+    }
+
+    .resq-footer-bottom {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 380px) {
+    .resq-footer-links {
+        gap: 10px;
+    }
+
+    .resq-link-column a {
+        font-size: 13px;
+    }
+}
+
+:root{--navy:#123b59;--blue:#176b9a;--cyan:#52b9d8;--teal:#278f91;--ink:#17364b;--muted:#668093;--pale:#edf7fb;--line:#d9e9f0;--white:#fff;--shadow:0 18px 50px rgba(31,87,116,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",Arial,sans-serif;color:var(--ink);background:#f4f9fc;min-height:100vh;overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.top-glow{position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 10% 15%,rgba(106,199,224,.23),transparent 34%),radial-gradient(ellipse at 90% 5%,rgba(89,166,205,.16),transparent 30%),linear-gradient(145deg,#f7fbfd,#eaf5fa 55%,#f9fcfd)}
+.site-header{position:sticky;top:0;z-index:20;margin:14px auto 0;width:min(1200px,calc(100% - 32px));padding:13px 22px;border:1px solid rgba(255,255,255,.85);border-radius:18px;background:rgba(255,255,255,.76);backdrop-filter:blur(18px);box-shadow:0 8px 30px rgba(27,82,111,.08);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-size:22px;font-weight:800;letter-spacing:-.8px}
+.brand-mark{width:37px;height:37px;border-radius:12px;background:linear-gradient(145deg,#2a91bd,#17618f);display:grid;place-items:center;color:white;box-shadow:0 6px 14px #2b8ab344}
+.brand-mark svg{width:23px}
+.nav{display:flex;align-items:center;gap:23px}
+.nav a{color:#547184;text-decoration:none;font-size:13px;font-weight:600;transition:.25s}
+.nav a:hover{color:var(--blue)}
+.nav-actions{display:flex;gap:9px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;font-size:13px;transition:transform .22s,box-shadow .22s,background .22s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(34,112,151,.18)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,#237eaa,#155d8a);color:#fff;box-shadow:0 7px 17px #176b9a2c}
+.btn-light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn-soft{background:#e8f5fa;color:#236b8d}
+.btn-danger{background:#fff0ee;color:#b34c42}
+.hero{width:min(1200px,calc(100% - 32px));margin:26px auto 0;min-height:550px;border-radius:28px;position:relative;overflow:hidden;background:linear-gradient(120deg,rgba(10,48,76,.92),rgba(20,102,139,.80)),url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85") center/cover;color:#fff;box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,39,65,.35),transparent 70%),repeating-linear-gradient(0deg,transparent 0 58px,rgba(255,255,255,.045) 59px 60px),repeating-linear-gradient(90deg,transparent 0 58px,rgba(255,255,255,.045) 59px 60px);pointer-events:none}
+.hero:after{content:"";position:absolute;width:500px;height:500px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-130px;top:-140px;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.02);animation:orbit 22s linear infinite}
+.hero-content{position:relative;z-index:2;max-width:700px;padding:88px 7% 50px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:8px 13px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#d6f4ff;background:#ffffff12}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:#8de4d0;box-shadow:0 0 0 5px #8de4d02b;animation:pulse 1.8s infinite}
+.hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.08;letter-spacing:-2.8px;margin:26px 0 17px;font-weight:600}
+.hero h1 em{font-family:"Playfair Display",Georgia,serif;font-weight:500;color:#bceafa;letter-spacing:-1px}
+.hero p{font-size:16px;line-height:1.8;color:#e0f1f8;max-width:590px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .btn-light{background:#f9fdff}
+.hero-foot{position:absolute;right:6%;bottom:25px;z-index:2;display:flex;gap:18px;flex-wrap:wrap;color:#d9f2fb;font-size:11px}
+.hero-foot span{display:flex;align-items:center;gap:7px}
+.hero-foot b{font-size:16px;color:#fff}
+.section{width:min(1120px,calc(100% - 36px));margin:70px auto}
+.section-heading{text-align:center;margin-bottom:28px}
+.kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#3286a8;font-weight:800}
+.section h2{font-size:clamp(27px,3vw,38px);letter-spacing:-1.2px;color:var(--navy);margin:9px 0}
+.section-heading p{color:var(--muted);font-size:14px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{background:#ffffffc9;border:1px solid #e0edf2;border-radius:19px;padding:23px;box-shadow:0 10px 28px rgba(30,89,116,.055);transition:.25s}
+.feature:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.feature-icon{width:45px;height:45px;border-radius:14px;background:#e6f5fa;color:#237da2;display:grid;place-items:center;margin-bottom:16px}
+.feature-icon svg{width:23px;height:23px}
+.feature h3{font-size:16px;color:var(--navy);margin-bottom:8px}
+.feature p{font-size:13px;line-height:1.7;color:var(--muted)}
+.news-strip{background:#123d5d;color:#fff;display:flex;align-items:center;overflow:hidden;border-radius:14px;margin-top:30px;min-height:48px}
+.news-label{background:#1c759d;padding:0 16px;align-self:stretch;display:flex;align-items:center;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:1px}
+.marquee{overflow:hidden;white-space:nowrap;flex:1}
+.marquee-track{display:inline-flex;gap:48px;padding-right:100%;animation:marquee-left-right 28s linear infinite;font-size:12px;color:#d8edf5;will-change:transform}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.contact{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;display:flex;align-items:center;gap:13px}
+.contact .feature-icon{margin:0;flex-shrink:0}
+.contact strong{display:block;font-size:14px}
+.contact small{color:var(--muted)}
+.footer{padding:28px;text-align:center;color:#7891a1;font-size:12px;border-top:1px solid #e0edf2}
+.page-wrap{width:min(1160px,calc(100% - 32px));margin:30px auto 70px}
+.view{display:none;animation:fadeUp .45s ease both}
+.view.active{display:block}
+.panel{background:rgba(255,255,255,.9);border:1px solid #dfedf3;border-radius:23px;padding:clamp(20px,4vw,36px);box-shadow:var(--shadow)}
+.auth-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:stretch}
+.auth-aside{background:linear-gradient(145deg,#123f60,#267fa3);color:#fff;border-radius:20px;padding:32px;position:relative;overflow:hidden;min-height:390px}
+.auth-aside:after{content:"✚";position:absolute;font-size:220px;right:-20px;bottom:-65px;color:#ffffff0c;transform:rotate(-12deg)}
+.auth-aside h2{font-size:30px;line-height:1.2;margin:18px 0 12px;position:relative;z-index:1}
+.auth-aside p{color:#d9edf5;font-size:13px;line-height:1.8;position:relative;z-index:1}
+.auth-aside .mini-points{position:relative;z-index:1;margin-top:25px;display:grid;gap:12px;font-size:12px;color:#e5f5fa}
+.form-panel h2{font-size:25px;color:var(--navy);margin-bottom:7px}
+.subtext{font-size:13px;color:var(--muted);margin-bottom:23px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;font-weight:700;color:#385b70;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;border:1px solid #d5e5ed;background:#fafdff;border-radius:11px;color:#183b51;outline:none;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#55a9ca;box-shadow:0 0 0 4px #55a9ca1c;background:#fff}
+.field textarea{min-height:82px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}
+.form-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.text-link{color:#247ba0;background:none;border:0;font-weight:700;font-size:12px;text-decoration:underline}
+.notice{padding:12px 14px;border-radius:11px;background:#eef8fb;border:1px solid #d8edf4;color:#477184;font-size:12px;line-height:1.6;margin:15px 0}
+.error{color:#b5473f;font-size:12px;margin-top:9px;min-height:16px}
+.dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.dashboard-head h1{font-size:29px;letter-spacing:-1px;color:var(--navy)}
+.dashboard-head p{font-size:13px;color:var(--muted);margin-top:5px}
+.status-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:99px;background:#e9f8f2;color:#247b5c;font-size:11px;font-weight:800}
+.dashboard-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:17px}
+.stack{display:grid;gap:17px}
+.card-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.card-title h3{font-size:16px;color:var(--navy)}
+.card-title small{font-size:11px;color:var(--muted)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:17px}
+.stat{background:#f0f8fb;border:1px solid #e1eff4;border-radius:14px;padding:14px}
+.stat small{display:block;color:#6b8798;font-size:10px;margin-bottom:6px}
+.stat strong{font-size:14px;color:#1d5878}
+.map-placeholder{min-height:270px;border-radius:16px;overflow:hidden;position:relative;background:linear-gradient(135deg,#d8edf3,#c5e0e9);border:1px solid #cfe4eb}
+.map-grid{position:absolute;inset:0;opacity:.45;background:repeating-linear-gradient(0deg,transparent 0 34px,#fff 35px 38px),repeating-linear-gradient(90deg,transparent 0 44px,#fff 45px 48px);transform:rotate(-7deg) scale(1.2)}
+.map-road{position:absolute;height:7px;background:#fff;border:1px solid #b6d4df;border-radius:10px;transform-origin:left center;box-shadow:0 1px 3px #6994a633}
+.road1{width:120%;left:-5%;top:46%;transform:rotate(-17deg)}
+.road2{width:95%;left:8%;top:75%;transform:rotate(-42deg)}
+.road3{width:85%;left:24%;top:12%;transform:rotate(62deg)}
+.route-line{position:absolute;left:18%;top:68%;width:65%;height:5px;background:linear-gradient(90deg,#2b91b8,#2a9b86);border-radius:8px;transform:rotate(-25deg);box-shadow:0 0 12px #2c9d9c88}
+.map-pin{position:absolute;width:17px;height:17px;border:4px solid white;border-radius:50%;background:#208db3;box-shadow:0 0 0 5px #208db333;animation:pulse 2s infinite}
+.pin-a{left:18%;top:66%}
+.pin-b{right:17%;top:25%;background:#278f78;box-shadow:0 0 0 5px #278f7833}
+.map-label{position:absolute;background:#fff;border-radius:8px;padding:6px 9px;font-size:10px;font-weight:700;color:#315b70;box-shadow:0 4px 12px #315b7022}
+.label-a{left:11%;top:78%}
+.label-b{right:10%;top:13%}
+.map-caption{position:absolute;left:13px;bottom:12px;background:#ffffffdf;padding:7px 10px;border-radius:8px;font-size:10px;color:#567789}
+.junction-list{display:grid;gap:10px}
+.junction{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #e2edf2;border-radius:12px;background:#fbfdfe}
+.junction strong{font-size:12px}
+.junction small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.j-status{font-size:10px;font-weight:800;border-radius:99px;padding:6px 9px;background:#fff5e6;color:#a36a18;white-space:nowrap}
+.j-status.cleared{background:#e9f8f1;color:#237b5d}
+.request-list{display:grid;gap:10px}
+.request-item{padding:13px;border-radius:12px;background:#f5fafc;border:1px solid #e2edf2}
+.request-item strong{font-size:12px}
+.request-item p{font-size:11px;color:var(--muted);margin-top:5px}
+.priority-note{font-size:11px;color:#718a99;line-height:1.6;margin-top:10px}
+.alert{display:none;padding:12px;border-radius:11px;font-size:12px;margin-top:12px}
+.alert.show{display:block}
+.alert.success{background:#eaf8f1;color:#277655}
+.alert.warning{background:#fff6e9;color:#96681f}
+.alert.error{background:#fff0ee;color:#aa4940}
+.small-muted{font-size:11px;color:var(--muted)}
+
+/* APPROVED EMERGENCY - START TRIP ACTION */
+.start-trip-btn{margin-top:10px;background:linear-gradient(135deg,#198754,#126b43);color:#fff;border:0;border-radius:10px;padding:10px 15px;font-size:12px;font-weight:800;box-shadow:0 5px 13px #19875425}
+.start-trip-btn:disabled{opacity:.6;cursor:not-allowed}
+
+.hidden{display:none!important}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px #52b9d833}50%{box-shadow:0 0 0 9px #52b9d810}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes marquee-left-right{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media(max-width:850px){.nav{display:none}.auth-layout{grid-template-columns:1fr}.auth-aside{min-height:250px}.dashboard-grid{grid-template-columns:1fr}.hero{min-height:500px}.feature-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.site-header{width:calc(100% - 20px);padding:10px 12px;margin-top:10px}.brand{font-size:19px}.brand-mark{width:33px;height:33px}.nav-actions .btn{padding:10px 12px;font-size:11px}.hero{width:calc(100% - 20px);margin-top:12px;min-height:540px;border-radius:21px}.hero-content{padding:66px 23px 90px}.hero h1{font-size:42px;letter-spacing:-1.8px}.hero p{font-size:14px}.hero-foot{left:22px;right:22px;bottom:19px;gap:12px}.section{margin:48px auto}.feature-grid,.contact-grid{grid-template-columns:1fr}.page-wrap{width:calc(100% - 20px);margin-top:18px}.panel{padding:20px;border-radius:18px}.form-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:1fr 1fr}.dashboard-head h1{font-size:24px}.map-placeholder{min-height:230px}.news-label{padding:0 10px;font-size:9px}.marquee-track{font-size:11px}.hero-buttons .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.live-indicator{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:7px 12px;border-radius:999px;background:#fff0f0;color:#c82020;font-size:11px;font-weight:800;letter-spacing:1.4px;border:1px solid #ffd0d0;box-shadow:0 5px 18px #d9272720;animation:liveGlow 1.25s ease-in-out infinite}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#ed2525;box-shadow:0 0 0 0 #ed252566;animation:liveBlink 1s steps(2,start) infinite}
+.feature{cursor:pointer;outline:none}
+.feature:focus-visible{outline:3px solid #52b9d8;outline-offset:3px}
+.feature.is-selected{background:linear-gradient(145deg,#e4f6ff,#d9f3ee);border-color:#2b9bb1;box-shadow:0 14px 32px #176b9a25;transform:translateY(-5px)}
+.feature.is-selected .feature-icon{background:#176b9a;color:#fff}
+@keyframes liveBlink{50%{opacity:.25;box-shadow:0 0 0 6px #ed252522}}
+@keyframes liveGlow{50%{box-shadow:0 7px 24px #d9272738}}
+</style>
+ <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<div class="top-glow"></div>
+
+<header class="site-header">
+  <a class="brand" href="#" onclick="showView('home');return false">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 12h4l2-6 4 12 2-6h6"/>
+        <path d="M12 2v3M12 19v3"/>
+      </svg>
+    </span>
+    ResQRoute
+  </a>
+
+  <nav class="nav">
+    <a href="#features" onclick="showView('home')">Features</a>
+    <a href="#alerts" onclick="showView('home')">Road Alerts</a>
+    <a href="#contacts" onclick="showView('home')">Emergency Contacts</a>
+    <a href="#about" onclick="showView('home')">About</a>
+  </nav>
+
+  
+
+<div class="nav-actions">
+    <button class="btn btn-soft" onclick="showView('register')">
+        Get Started
+    </button>
+
+    <button class="btn btn-primary" onclick="showView('login')">
+        Driver Login
+    </button>
+</div>
+
+
+</header>
+
+<main>
+
+<section id="homeView" class="view active">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="live-indicator"><span class="live-dot"></span> LIVE</div>
+
+      <div class="eyebrow">
+        <span class="pulse-dot"></span>
+        Intelligent emergency coordination
+      </div>
+
+      <h1>Faster, smarter emergency response with <em>ResQRoute.</em></h1>
+
+      <p>
+        Connecting ambulance drivers, hospitals and traffic control to support
+        safer, better-coordinated emergency journeys. Every second matters.
+        Every route counts.
+      </p>
+
+      
+<div class="hero-buttons">
+    <button class="btn btn-light" onclick="showView('login')">
+        Driver Login <span>↗</span>
+    </button>
+
+    <button class="btn btn-soft" onclick="showView('register')">
+        Get Started <span>→</span>
+    </button>
+
+    <button class="btn btn-soft"
+        onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+        Explore Features
+    </button>
+</div>
+
+    </div>
+
+    <div class="hero-foot">
+      <span><b>01</b> Live location</span>
+      <span><b>02</b> Route coordination</span>
+      <span><b>03</b> Junction updates</span>
+    </div>
+  </div>
+
+  <div class="news-strip" id="alerts">
+    <div class="news-label">ROAD ALERTS</div>
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>Road closure updates will appear here when connected to a verified traffic information source.</span>
+        <span>Traffic Hub notices · Road damage reports · Planned event restrictions</span>
+        <span>Always follow official traffic signs and instructions.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="features">
+    <div class="section-heading">
+      <div class="kicker">Built for emergency journeys</div>
+      <h2>One connected response network</h2>
+      <p>Clear information and coordinated communication when every moment matters.</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature" tabindex="0" role="button" aria-pressed="false">
+        <div class="feature-icon">⌖</div>
+        <h3>Live Ambulance Location</h3>
+        <p>Share the ambulance's current location with the Traffic Hub when location access is enabled.</p>
+      </article>
+
+      <article class="feature" tabindex="0" role="button" aria-pressed="false">
+        <div class="feature-icon">↗</div>
+        <h3>Route & Hospital Details</h3>
+        <p>Provide the journey's starting point, destination hospital and emergency details.</p>
+      </article>
+
+      <article class="feature" tabindex="0" role="button" aria-pressed="false">
+        <div class="feature-icon">✚</div>
+        <h3>Patient Priority</h3>
+        <p>Communicate the patient's condition and urgency for review by the authorized team.</p>
+      </article>
+
+      <article class="feature" tabindex="0" role="button" aria-pressed="false">
+        <div class="feature-icon">◉</div>
+        <h3>Junction Coordination</h3>
+        <p>Receive Traffic Hub updates about junction coordination before reaching a junction.</p>
+      </article>
+
+      <article class="feature" tabindex="0" role="button" aria-pressed="false">
+        <div class="feature-icon">⌁</div>
+        <h3>Road Condition Alerts</h3>
+        <p>View road closure and disruption notices when verified updates are connected.</p>
+      </article>
+
+      <article class="feature" tabindex="0" role="button" aria-pressed="false">
+        <div class="feature-icon">♡</div>
+        <h3>Designed for Drivers</h3>
+        <p>A simple, responsive interface for mobile phones, tablets and laptops.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="section" id="contacts">
+    <div class="section-heading">
+      <div class="kicker">Emergency assistance</div>
+      <h2>Important contacts</h2>
+      <p>Use the official emergency numbers available in your region.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact">
+        <div class="feature-icon">✚</div>
+        <div><strong>Ambulance</strong><small>India emergency response: 112</small></div>
+      </div>
+
+      <div class="contact">
+        <div class="feature-icon">⌑</div>
+        <div><strong>Police</strong><small>India emergency response: 112</small></div>
+      </div>
+
+      <div class="contact">
+        <div class="feature-icon">♨</div>
+        <div><strong>Fire & Rescue</strong><small>India emergency response: 112</small></div>
+      </div>
+    </div>
+
+    <p class="small-muted" style="text-align:center;margin-top:12px">
+      For an immediate emergency, contact the official emergency service directly.
+      ResQRoute is a coordination interface, not a replacement for emergency services.
+    </p>
+  </div>
+
+  <div class="section" id="about">
+    <div class="section-heading">
+      <div class="kicker">About ResQRoute</div>
+      <h2>Helping make emergency journeys better coordinated</h2>
+      <p>
+        ResQRoute is an intelligent traffic management and emergency green corridor project.
+        It aims to support communication between ambulance drivers and a Traffic Control Hub
+        through route information, live location and junction status updates.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Driver Registration section is retained for the demo's local account creation.
+     It is not linked from the homepage or login screen. -->
+
+<section id="registerView" class="view page-wrap">
+  <div class="auth-layout">
+    <aside class="auth-aside">
+      <div class="eyebrow"><span class="pulse-dot"></span> Driver onboarding</div>
+      <h2>Start your journey with <em style="font-family:'Playfair Display';font-weight:500">ResQRoute.</em></h2>
+      <p>Register your ambulance details once. After registration, sign in with your username and password to access the driver portal.</p>
+      <div class="mini-points">
+        <span>✓ Ambulance and driver profile</span>
+        <span>✓ Emergency request submission</span>
+        <span>✓ Route and junction updates</span>
+      </div>
+    </aside>
+
+    <div class="panel form-panel">
+      <h2>Driver Registration</h2>
+      <p class="subtext">Enter your details to create a driver profile.</p>
+
+      <form id="registerForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="regName">Driver full name *</label>
+            <input id="regName" required autocomplete="name" placeholder="Enter full name">
+          </div>
+
+          <div class="field">
+            <label for="regMobile">Mobile number *</label>
+            <input id="regMobile" required type="tel" inputmode="numeric"
+              pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+          </div>
+
+          <div class="field">
+            <label for="regAmbNo">Ambulance number *</label>
+            <input id="regAmbNo" required placeholder="e.g. KA 22 AB 1234">
+          </div>
+
+          <div class="field">
+            <label for="regType">Ambulance type *</label>
+            <select id="regType" required>
+              <option value="">Select type</option>
+              <option>Hospital Ambulance</option>
+              <option>Private Ambulance</option>
+              <option>Government Ambulance</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="regHospital">Hospital / organization</label>
+            <input id="regHospital" placeholder="Hospital or service name">
+          </div>
+
+          <div class="field">
+            <label for="regUsername">Choose username *</label>
+            <input id="regUsername" required minlength="4"
+              autocomplete="username" placeholder="Create an easy username">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="regPassword">Create password *</label>
+          <input id="regPassword" required type="password" minlength="8"
+            autocomplete="new-password" placeholder="At least 8 characters">
+        </div>
+
+        <div class="notice">
+          Demo stage: this page currently saves a local browser profile only.
+          Before real deployment, registration and password handling must be
+          connected to secure backend authentication.
+        </div>
+
+        <div class="error" id="regError" role="alert"></div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Create Driver Account →</button>
+          <button class="btn btn-light" type="button" onclick="showView('home')">Back to Home</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="loginView" class="view page-wrap">
+  <div class="auth-layout">
+    <aside class="auth-aside">
+      <div class="eyebrow"><span class="pulse-dot"></span> Driver access</div>
+      <h2>Your emergency journey starts here.</h2>
+      <p>
+        Sign in to send an emergency request, share location and receive
+        Traffic Hub coordination updates.
+      </p>
+    </aside>
+
+    <div class="panel form-panel">
+      <h2>Driver Login</h2>
+      <p class="subtext">Enter your driver username and password to continue.</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" required autocomplete="username"
+            placeholder="Enter username">
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" required
+            autocomplete="current-password" placeholder="Enter password">
+        </div>
+
+        <div class="error" id="loginError" role="alert"></div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Sign In →</button>
+          <button class="btn btn-light" type="button" onclick="showView('home')">Back to Home</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="driverView" class="view page-wrap">
+  <div class="dashboard-head">
+    <div>
+      <div class="kicker">Ambulance driver portal</div>
+      <h1>Good day, <span id="driverGreeting">Driver</span></h1>
+      <p id="driverAmbulanceLabel">Ambulance profile</p>
+    </div>
+
+    <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
+      <span class="status-pill"><span class="pulse-dot"></span> Driver signed in</span>
+      <button class="btn btn-light" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat"><small>AMBULANCE</small><strong id="dashAmbNo">—</strong></div>
+    <div class="stat"><small>PROFILE TYPE</small><strong id="dashAmbType">—</strong></div>
+    <div class="stat"><small>GPS STATUS</small><strong id="gpsStatus">Not shared</strong></div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="stack">
+      <div class="panel" id="emergencyRequestPanel">
+        <div class="card-title">
+          <h3>Send Emergency Request</h3>
+          <small>Share details with Traffic Hub</small>
+        </div>
+
+        <form id="emergencyForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="patientCondition">Patient condition / emergency type *</label>
+              <select id="patientCondition" required>
+                <option value="">Select condition</option>
+                <option>Road traffic accident</option>
+                <option>Breathing difficulty</option>
+                <option>Chest pain</option>
+                <option>Stroke symptoms</option>
+                <option>Severe bleeding / injury</option>
+                <option>Unconscious patient</option>
+                <option>Obstetric emergency</option>
+                <option>Other medical emergency</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="urgency">Clinical urgency *</label>
+              <select id="urgency" required>
+                <option value="">Select urgency</option>
+                <option value="Immediate">Immediate – life-threatening concern</option>
+                <option value="Urgent">Urgent – needs prompt assessment</option>
+                <option value="Routine">Routine – non-immediate</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sourceLocation">Current / pickup location *</label>
+              <select id="sourceLocation" required>
+                <option value="">Select pickup location</option>
+                <option value="P1">Chikkodi Bus Stand</option>
+                <option value="P2">Basaveshwar Circle</option>
+                <option value="P3">Shivaji Smarak</option>
+                <option value="P4">Shivaji Park</option>
+                <option value="P5">KLE Engineering College</option>
+                <option value="P6">B.K. College</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="hospitalDestination">Destination hospital *</label>
+              <select id="hospitalDestination" required>
+                <option value="">Select destination hospital</option>
+                <option value="H1">Government Hospital</option>
+                <option value="H2">KLE Ayurveda Hospital</option>
+                <option value="H3">Diyaa Hospital</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="requestNotes">Additional patient or route notes (optional)</label>
+            <textarea id="requestNotes" placeholder="Brief relevant details for the Traffic Hub"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Send Emergency Request →</button>
+            <button class="btn btn-soft" type="button" id="gpsButton">⌖ Share Current GPS</button>
+          </div>
+
+          <p class="priority-note">
+            Urgency is selected by the responsible medical/ambulance team.
+            Disease names alone do not determine clinical priority. The Traffic Hub
+            reviews simultaneous requests using authorized clinical priority information.
+          </p>
+
+          <div class="alert" id="requestAlert" role="status"></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="card-title">
+          <h3>Live Route & Location</h3>
+          <small>Map preview</small>
+        </div>
+
+        <div id="userLiveTripMap" style="width:100%;height:360px;border-radius:16px;overflow:hidden;z-index:1;"></div>
+        <p class="priority-note" id="userLiveTripStatus" role="status" aria-live="polite">
+          Waiting for live ambulance trip data. The map updates automatically when a trip is active.
+        </p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#567789;margin-top:8px">
+          <span>🟢 Pickup</span><span>🏥 Hospital</span><span>🚑 Ambulance</span>
+          <span id="userLiveSpeed">Speed: —</span>
+          <span id="userLiveTripState">Trip: —</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="panel">
+        <div class="card-title">
+          <h3>Traffic Hub Updates</h3>
+          <small>Junction status</small>
+        </div>
+
+        <div class="notice">
+          Junction messages will appear here when received from the authorized
+          Traffic Hub. A status shown here is an update only—not permission to
+          disregard actual signals or road conditions.
+        </div>
+
+        <div class="junction-list" id="junctionList">
+          <div class="junction">
+            <div><strong>Junction 1</strong><small>Awaiting Traffic Hub update</small></div>
+            <span class="j-status">Waiting</span>
+          </div>
+
+          <div class="junction">
+            <div><strong>Junction 2</strong><small>Awaiting Traffic Hub update</small></div>
+            <span class="j-status">Waiting</span>
+          </div>
+
+          <div class="junction">
+            <div><strong>Junction 3</strong><small>Awaiting Traffic Hub update</small></div>
+            <span class="j-status">Waiting</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="card-title">
+          <h3>My Emergency Requests</h3>
+          <small>Recent submissions</small>
+        </div>
+        <div class="request-list" id="myRequests">
+          <p class="small-muted">No emergency requests submitted yet.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="card-title"><h3>Safety Reminder</h3></div>
+        <p class="small-muted" style="line-height:1.8">
+          Follow actual road signs, traffic signals, police directions and safe
+          driving practices. Only an authenticated Traffic Hub update can report
+          coordination status; the driver remains responsible for safe operation.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  © 2026 ResQRoute · Intelligent Traffic Management & Emergency Green Corridor System
+</footer>
+<script>
+const STORAGE_KEY = "resqroute_driver_demo_v1";
+
+let activeDriver = null;
+let gpsCoords = null;
+
+function getStore() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+            drivers: [],
+            requests: []
+        };
+    } catch (e) {
+        return {
+            drivers: [],
+            requests: []
+        };
+    }
+}
+
+function saveStore(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function showView(name) {
+    if (name === "role") {
+        name = "login";
+    }
+
+    document.querySelectorAll(".view").forEach(view => {
+        view.classList.remove("active");
+    });
+
+    const target = document.getElementById(name + "View");
+
+    if (target) {
+        target.classList.add("active");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    if (name === "driver" && activeDriver) {
+        renderDriver();
+    }
+}
+
+function clean(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[character]));
+}
+
+
+/* DRIVER REGISTRATION - FIREBASE BACKEND */
+
+document.getElementById("registerForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const error = document.getElementById("regError");
+    error.textContent = "";
+
+    const driver = {
+        name: document.getElementById("regName").value.trim(),
+        mobile: document.getElementById("regMobile").value.trim(),
+        ambulance: document.getElementById("regAmbNo").value.trim().toUpperCase(),
+        type: document.getElementById("regType").value,
+        hospital: document.getElementById("regHospital").value.trim(),
+        username: document.getElementById("regUsername").value.trim().toLowerCase(),
+        password: document.getElementById("regPassword").value
+    };
+
+    try {
+        const response = await fetch("/api/auth/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(driver)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            error.textContent = result.message || "Registration failed.";
+            return;
+        }
+
+        event.target.reset();
+
+        document.getElementById("loginUsername").value = driver.username;
+
+        showView("login");
+
+        document.getElementById("loginError").textContent =
+            "Registration successful! Please sign in.";
+
+    } catch (err) {
+        console.error("Registration error:", err);
+        error.textContent = "Cannot connect to the server. Please try again.";
+    }
+});
+
+
+/* DRIVER LOGIN - FIREBASE BACKEND */
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const error = document.getElementById("loginError");
+    error.textContent = "";
+
+    const username = document.getElementById("loginUsername")
+        .value.trim().toLowerCase();
+
+    const password = document.getElementById("loginPassword").value;
+
+    try {
+        const response = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            error.textContent = result.message || "Invalid username or password.";
+            return;
+        }
+
+        const driver = result.driver;
+
+        activeDriver = {
+            name: driver.name,
+            mobile: driver.mobile,
+            ambulanceNo: driver.ambulance,
+            type: driver.type,
+            hospital: driver.hospital,
+            username: driver.username
+        };
+
+        error.textContent = "";
+
+        event.target.reset();
+        document.getElementById("emergencyRequestPanel").style.display = "none";
+
+        showView("driver");
+
+    } catch (err) {
+        console.error("Login error:", err);
+        error.textContent = "Cannot connect to the server. Please try again.";
+    }
+});
+
+/* GPS LOCATION */
+
+document.getElementById("gpsButton").addEventListener("click", () => {
+    const status = document.getElementById("gpsStatus");
+
+    if (!navigator.geolocation) {
+        status.textContent = "Unavailable";
+
+        showAlert(
+            "GPS is not supported by this browser.",
+            "warning"
+        );
+
+        return;
+    }
+
+    status.textContent = "Requesting…";
+
+    navigator.geolocation.getCurrentPosition(
+        position => {
+            gpsCoords = {
+                latitude: position.coords.latitude,
+                longitude: position.coords.longitude
+            };
+
+            status.textContent = "Location ready";
+
+            var gpsPickupText =
+                `GPS: ${gpsCoords.latitude.toFixed(5)}, ${gpsCoords.longitude.toFixed(5)}`;
+
+            document.getElementById("mapCaption").textContent =
+                "GPS coordinates captured · Live map connection pending";
+
+            showAlert(
+                "Your device location was captured in this browser. It has not yet been sent to the Traffic Hub.",
+                "success"
+            );
+        },
+
+        () => {
+            status.textContent = "Permission denied";
+
+            showAlert(
+                "Location permission was not granted. You can enter the pickup location manually.",
+                "warning"
+            );
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 12000
+        }
+    );
+});
+
+
+
+/* EMERGENCY REQUEST SUBMISSION - FIREBASE */
+
+document.getElementById("emergencyForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!activeDriver) {
+        showView("login");
+        return;
+    }
+
+    const alertElement = document.getElementById("requestAlert");
+    alertElement.textContent = "";
+
+    const emergencyData = {
+        condition: document.getElementById("patientCondition").value,
+        urgency: document.getElementById("urgency").value,
+        source: document.getElementById("sourceLocation").selectedOptions[0].text.trim(),
+        destination: document.getElementById("hospitalDestination").selectedOptions[0].text.trim(), pickupId: document.getElementById("sourceLocation").value, hospitalId: document.getElementById("hospitalDestination").value,
+        notes: document.getElementById("requestNotes").value.trim(),
+        gps: gpsCoords
+    };
+
+    try {
+        const response = await fetch("/api/emergency/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(emergencyData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            showAlert(result.message || "Emergency request failed.", "warning");
+            return;
+        }
+
+        event.target.reset();
+
+        gpsCoords = null;
+
+        document.getElementById("gpsStatus").textContent = "Not shared";
+
+        showAlert(
+            "Emergency request successfully saved to Firebase Firestore.",
+            "success"
+        );
+
+        await renderDriver();
+
+    } catch (error) {
+        console.error("Emergency request error:", error);
+
+        showAlert(
+            "Cannot connect to the backend. Please try again.",
+            "warning"
+        );
+    }
+});
+
+
+/* DISPLAY ALERT MESSAGE */
+
+function showAlert(message, type) {
+    const element = document.getElementById("requestAlert");
+
+    element.textContent = message;
+
+    element.className = "alert show " + type;
+}
+
+
+/* DRIVER DASHBOARD */
+
+
+/* DRIVER DASHBOARD - FIREBASE REQUEST HISTORY */
+
+async function renderDriver() {
+    if (!activeDriver) {
+        return;
+    }
+
+    document.getElementById("driverGreeting").textContent =
+        activeDriver.name.split(" ")[0];
+
+    document.getElementById("driverAmbulanceLabel").textContent =
+        `${activeDriver.ambulanceNo} · ${activeDriver.hospital || activeDriver.type}`;
+
+    document.getElementById("dashAmbNo").textContent =
+        activeDriver.ambulanceNo;
+
+    document.getElementById("dashAmbType").textContent =
+        activeDriver.type;
+
+    const host = document.getElementById("myRequests");
+
+    host.innerHTML = '<p class="small-muted">Loading emergency requests...</p>';
+
+   
+    try {
+        const response = await fetch("/api/emergency/my-requests");
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            host.textContent = result.message || "Unable to load requests.";
+            return;
+        }
+
+        const myRequests = result.requests || [];
+
+        const hasActiveRequest = myRequests.some(request => {
+            const status = String(request.status || "").trim().toLowerCase();
+
+            return !status.includes("rejected") &&
+       status !== "completed" &&
+       status !== "cancelled";
+        });
+
+        const emergencyPanel = document.getElementById("emergencyRequestPanel");
+
+        if (emergencyPanel) {
+            emergencyPanel.style.display = hasActiveRequest ? "none" : "";
+        }
+
+        if (!myRequests.length) {
+            host.innerHTML =
+                '<p class="small-muted">No emergency requests submitted yet.</p>';
+            return;
+        }
+
+       
+host.innerHTML = myRequests.map(request => {
+
+    const status = String(request.status || "").trim().toLowerCase();
+
+    let statusLabel = "⏳ Awaiting Traffic Hub Review";
+    let statusColor = "#D69E00";
+
+    if (status.includes("approved")) {
+        statusLabel = "✓ Request Approved by Traffic Hub";
+        statusColor = "#198754";
+
+    } else if (status.includes("rejected")) {
+        statusLabel = "✕ Request Rejected by Traffic Hub";
+        statusColor = "#dc3545";
+
+    } else if (status === "completed") {
+        statusLabel = "✓ Emergency Request Completed";
+        statusColor = "#2386B0";
+
+    } else if (status.includes("submitted")) {
+        statusLabel = "⏳ Submitted - Awaiting Review";
+        statusColor = "#D69E00";
+    }
+
+    const requestId = request.id || request.request_id || request.requestId || "";
+    const isStarting = Boolean(window.startingTrips && window.startingTrips.has(requestId));
+    const canStartTrip = status.includes("approved") && Boolean(requestId) && !isStarting;
+
+    return `
+        <article class="request-item">
+            <strong>
+                ${clean(request.condition)} · ${clean(request.urgency)} priority
+            </strong>
+
+            <p>
+                ${clean(request.source)} → ${clean(request.destination)}
+            </p>
+
+            <p>
+                <b>Status:</b>
+                <span style="color:${statusColor};font-weight:bold;">
+                    ${clean(statusLabel)}
+                </span>
+            </p>
+
+            ${canStartTrip ? `
+                <button class="btn start-trip-btn" type="button"
+                    data-request-id="${clean(requestId)}">
+                    ▶ Start Trip
+                </button>
+            ` : ""}
+            ${isStarting ? `<p class="small-muted">⏳ Starting trip… SUMO is opening</p>` : ""}
+        </article>
+    `;
+}).join("");
+
+
+    } catch (error) {
+        console.error("Dashboard error:", error);
+
+        host.innerHTML =
+            '<p class="small-muted">Could not connect to the server.</p>';
+    }
+}
+
+/* START TRIP - SEND APPROVED REQUEST TO BACKEND / SUMO CONTROLLER */
+document.getElementById("myRequests").addEventListener("click", async event => {
+    const button = event.target.closest(".start-trip-btn");
+    if (!button) return;
+
+    const requestId = button.dataset.requestId;
+    if (!requestId) {
+        showAlert("This approved request has no request ID. Please contact the Traffic Hub.", "warning");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Starting trip…";
+    window.startingTrips = window.startingTrips || new Set();
+    window.startingTrips.add(requestId);
+
+    try {
+        const response = await fetch("/api/emergency/start-trip", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ request_id: requestId })
+        });
+
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.message || "The backend could not start this trip.");
+        }
+
+        showAlert(result.message || "Start Trip command sent successfully.", "success");
+        await renderDriver();
+    } catch (error) {
+        console.error("Start trip error:", error);
+        showAlert(error.message || "Cannot connect to the trip controller. Check the backend endpoint.", "warning");
+        window.startingTrips.delete(requestId);
+        button.disabled = false;
+        button.textContent = "▶ Start Trip";
+    }
+});
+
+
+// Automatically refresh driver emergency requests every 5 seconds
+if (!window.emergencyRefreshTimer) {
+    window.emergencyRefreshTimer = setInterval(() => {
+        if (activeDriver) {
+            renderDriver();
+        }
+    }, 5000);
+}
+
+
+
+/* LOGOUT - CLEAR BACKEND SESSION */
+
+async function logout() {
+    try {
+        const response = await fetch("/api/auth/logout", {
+            method: "POST"
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            console.error("Logout failed:", result.message);
+            return;
+        }
+
+        activeDriver = null;
+        gpsCoords = null;
+
+        showView("home");
+
+    } catch (error) {
+        console.error("Logout error:", error);
+        showAlert("Unable to contact the server. Please try again.", "warning");
+    }
+}
+
+
+/* FEATURE CARD CLICK / TOUCH ANIMATION */
+
+document.querySelectorAll("#features .feature").forEach(card => {
+
+    function toggleCard() {
+        const selected = card.classList.toggle("is-selected");
+
+        card.setAttribute(
+            "aria-pressed",
+            selected ? "true" : "false"
+        );
+    }
+
+    card.addEventListener("click", toggleCard);
+
+    card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+
+            toggleCard();
+        }
+    });
+});
+</script>
+
+<footer class="resq-footer">
+    <div class="resq-footer-container">
+
+        <!-- Brand Section -->
+        <div class="resq-footer-brand">
+            <h2>ResQ<span>Route.</span></h2>
+
+            <p>
+                Smart Traffic Management. Faster Emergency Response.
+                Saving Lives through Intelligent Green Corridor Technology.
+            </p>
+
+            <div class="resq-social-links">
+                <a href="#" aria-label="Instagram">◎</a>
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+            </div>
+        </div>
+
+        
+<div class="resq-footer-links">
+
+    <div class="resq-link-column">
+        <h3>Quick Links</h3>
+        <a href="#home" onclick="showView('home')">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#features">Our Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <div class="resq-link-column">
+        <h3>My Account</h3>
+        <a href="#" onclick="showView('login'); return false;">User Login</a>
+        <a href="#" onclick="showView('register'); return false;">User Register</a>
+        <a href="http://127.0.0.1:5000/admin/login" target="_self" style="cursor: pointer;">Admin Login</a>
+        <a href="#" onclick="showView('driver'); return false;">Dashboard</a>
+    </div>
+
+</div>
+
+
+        <!-- Contact Section -->
+        <div class="resq-footer-contact">
+            <h3>Contact Us</h3>
+
+            <p>
+                <span>✉</span>
+                support@resqroute.com
+            </p>
+
+            <p>
+                <span>⌖</span>
+                Your Institution / Location
+            </p>
+
+            <p>
+                <span>◷</span>
+                Intelligent Emergency Response System
+            </p>
+        </div>
+
+        <!-- Copyright -->
+        <div class="resq-footer-bottom">
+            <p>
+                © 2026 ResQRoute. All rights reserved.
+                Made with <span>♥</span> for safer roads.
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  let map, routeLayer, pickupMarker, hospitalMarker, ambulanceMarker, lastFitKey = "";
+  const byId = id => document.getElementById(id);
+  function setText(id, value) { const el=byId(id); if(el) el.textContent=value ?? "—"; }
+  function asPoint(value) {
+    if (!value) return null;
+    if (Array.isArray(value) && value.length >= 2) {
+      // SUMO service route geometry is expected as [longitude, latitude].
+      const a=Number(value[0]), b=Number(value[1]);
+      return Number.isFinite(a)&&Number.isFinite(b) ? [b,a] : null;
+    }
+    const lat=Number(value.lat ?? value.latitude);
+    const lon=Number(value.lon ?? value.lng ?? value.longitude);
+    return Number.isFinite(lat)&&Number.isFinite(lon) ? [lat,lon] : null;
+  }
+  function makeIcon(emoji) {
+    return L.divIcon({className:"resq-user-map-icon",
+      html:'<span style="font-size:25px;text-shadow:0 1px 3px white">'+emoji+'</span>',
+      iconSize:[30,30],iconAnchor:[15,15]});
+  }
+  function moveMarker(marker, point, label, emoji) {
+    if (!point) return marker;
+    if (marker) { marker.setLatLng(point); marker.setPopupContent(label); return marker; }
+    return L.marker(point,{icon:makeIcon(emoji)}).addTo(map).bindPopup(label);
+  }
+  function initMap() {
+    const el=byId("userLiveTripMap");
+    if (map || !el || !window.L) return;
+    map=L.map(el).setView([16.428,74.60],13);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+      maxZoom:19, attribution:"&copy; OpenStreetMap contributors"
+    }).addTo(map);
+  }
+  async function refreshUserLiveTrip() {
+    initMap();
+    if (!map) return;
+    try {
+      const response=await fetch("/api/emergency/live-trip",{
+        method:"GET",credentials:"same-origin",cache:"no-store",
+        headers:{"Accept":"application/json"}
+      });
+      const raw=await response.text();
+      let data;
+      try { data=JSON.parse(raw); }
+      catch (_) { throw new Error("Server returned a webpage instead of JSON (HTTP "+response.status+"). Check that /api/emergency/live-trip is registered."); }
+      if (!response.ok || data.success===false) throw new Error(data.message || ("HTTP "+response.status));
+      const trip=data.trip || data;
+      if (trip.active===false && !trip.location && !(trip.route_geometry||[]).length) {
+        setText("userLiveTripStatus",data.message || "No active ambulance trip yet. Your map will update after an approved trip starts.");
+        setText("userLiveTripState","Trip: No active trip");
+        setText("userLiveSpeed","Speed: —");
+        return;
+      }
+      const route=(trip.route_geometry || trip.routeGeometry || []).map(asPoint).filter(Boolean);
+      const current=asPoint(trip.location || trip.ambulance_location || trip.ambulanceLocation);
+      const hospital=asPoint(trip.hospital_location || trip.hospitalLocation);
+      const pickup=asPoint(trip.pickup_location || trip.pickupLocation) || (route.length?route[0]:null);
+      if (route.length>1) {
+        if (!routeLayer) routeLayer=L.polyline(route,{color:"#2386B0",weight:6,opacity:.9}).addTo(map);
+        else routeLayer.setLatLngs(route);
+      }
+      pickupMarker=moveMarker(pickupMarker,pickup,"Pickup: "+(trip.pickup_name||trip.pickupName||trip.pickup_id||"Pickup"),"🟢");
+      hospitalMarker=moveMarker(hospitalMarker,hospital || (route.length?route[route.length-1]:null),
+        "Hospital: "+(trip.hospital_name||trip.hospitalName||trip.hospital_id||"Hospital"),"🏥");
+      ambulanceMarker=moveMarker(ambulanceMarker,current,"Ambulance: "+(trip.ambulance_id||"ResQRoute ambulance"),"🚑");
+      const speed=Number(trip.speed_mps ?? trip.speedMps);
+      setText("userLiveSpeed","Speed: "+(Number.isFinite(speed)?(speed*3.6).toFixed(1)+" km/h":"—"));
+      setText("userLiveTripState","Trip: "+(trip.status||trip.tripStatus||"In progress"));
+      setText("userLiveTripStatus","Live trip connected. Ambulance position refreshes automatically.");
+      const key=(trip.request_id||trip.requestId||"trip")+":"+route.length;
+      if (route.length>1 && key!==lastFitKey) { map.fitBounds(routeLayer.getBounds(),{padding:[25,25]}); lastFitKey=key; }
+      else if (current && !route.length) map.setView(current,16);
+    } catch(error) {
+      setText("userLiveTripStatus","Live tracking unavailable: "+error.message);
+    }
+  }
+  function start() {
+    initMap();
+    if (!map) return;
+    refreshUserLiveTrip();
+    window.setInterval(refreshUserLiveTrip,2000);
+    window.setTimeout(()=>map && map.invalidateSize(),400);
+  }
+  if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",start);
+  else start();
+})();
+</script>
+
+</body>
+</html>

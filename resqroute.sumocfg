@@ -1,0 +1,11 @@
+
+<configuration>
+    <input>
+        <net-file value="network_tls.net.xml"/>
+        <route-files value="routes_heavy.rou.xml,ambulance_only.rou.xml"/>
+    </input>
+    <time>
+        <begin value="0"/>
+        <end value="200"/>
+    </time>
+</configuration>

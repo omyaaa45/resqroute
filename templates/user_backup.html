@@ -1,0 +1,734 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | ResQRoute</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        .map-section {
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .map-section h2 {
+            margin-bottom: 10px;
+        }
+
+        .route-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .route-controls input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd9e0;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        .map-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .map-buttons button {
+            padding: 11px 16px;
+            border: none;
+            border-radius: 7px;
+            background: #2386B0;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .map-buttons button:hover {
+            background: #123D5B;
+        }
+
+        #chikodiMap {
+            width: 100%;
+            height: 480px;
+            border-radius: 10px;
+            z-index: 1;
+        }
+
+        #mapMessage {
+            margin-top: 12px;
+            color: #24465B;
+            font-size: 14px;
+        }
+
+        .map-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .hospital-list {
+            margin-top: 15px;
+            padding: 12px;
+            background: #f1f7fa;
+            border-radius: 8px;
+        }
+
+        .hospital-list ul {
+            padding-left: 20px;
+        }
+
+        @media(max-width: 650px) {
+            .route-controls {
+                grid-template-columns: 1fr;
+            }
+
+            #chikodiMap {
+                height: 380px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ResQRoute</h1>
+    <p>User Dashboard</p>
+</header>
+
+<main class="container">
+
+    <h2>Welcome, User</h2>
+    <p>Emergency ambulance assistance at your fingertips.</p>
+
+    <!-- Dashboard Cards -->
+    <div class="dashboard-options">
+
+        <div class="dashboard-card">
+            <h3>Request Ambulance</h3>
+            <p>Submit a new emergency ambulance request.</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Track Ambulance</h3>
+            <p>Monitor your ambulance request status.</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Request History</h3>
+            <p>View your previous emergency requests.</p>
+        </div>
+
+    </div>
+
+    <!-- CHIKODI MAP SECTION -->
+    <section class="map-section">
+
+        <h2>Chikodi Emergency Map</h2>
+
+        <p>
+            Find your source, select your destination
+            and view the road route.
+        </p>
+
+        <div class="route-controls">
+
+            <input
+                type="text"
+                id="sourceLocation"
+                placeholder="Enter source location (e.g. College)"
+            >
+
+            <input
+                type="text"
+                id="destinationLocation"
+                placeholder="Enter destination (e.g. Hospital)"
+            >
+
+        </div>
+
+        <div class="map-buttons">
+
+            <button onclick="findRoute()">
+                Find Route
+            </button>
+
+            <button onclick="locateDriver()">
+                My Current Location
+            </button>
+
+            <button onclick="showChikodi()">
+                Reset Map
+            </button>
+
+            <button onclick="loadHospitals()">
+                Show Hospitals
+            </button>
+
+        </div>
+
+        <div id="chikodiMap"></div>
+
+        <div class="map-legend">
+
+            <div class="legend-item">
+                <span class="legend-dot" style="background:green"></span>
+                Source
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-dot" style="background:red"></span>
+                Destination
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-dot" style="background:blue"></span>
+                Ambulance GPS
+            </div>
+
+            <div class="legend-item">
+                <span>🏥</span>
+                Hospital
+            </div>
+
+        </div>
+
+        <div id="mapMessage">
+            Map ready. Search for your source and destination.
+        </div>
+
+        <div class="hospital-list">
+            <strong>Nearby hospitals and medical facilities</strong>
+            <ul id="hospitalList">
+                <li>Click "Show Hospitals" to search OpenStreetMap.</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <p style="margin-top: 35px;">
+        <a href="/">← Back to Home</a>
+    </p>
+
+</main>
+
+<footer>
+    <p>ResQRoute | Emergency Green Corridor System</p>
+</footer>
+
+<!-- Leaflet Map JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+    // Approximate centre of Chikodi.
+    // We will refine the exact project boundary later.
+
+    const CHIKODI_CENTER = [16.428, 74.60];
+
+    // Create map
+
+    const map = L.map("chikodiMap").setView(
+        CHIKODI_CENTER, 14
+    );
+
+    // OpenStreetMap layer
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }
+    ).addTo(map);
+
+
+    // Map variables
+
+    let sourceMarker = null;
+    let destinationMarker = null;
+    let driverMarker = null;
+    let routeLayer = null;
+
+    let gpsWatchId = null;
+    let hospitalMarkers = [];
+
+
+    // Status message
+
+    function showMessage(message) {
+
+        document.getElementById("mapMessage").textContent = message;
+
+    }
+
+
+    // Reset map
+
+    function showChikodi() {
+
+        map.setView(CHIKODI_CENTER, 14);
+
+        showMessage("Showing the Chikodi map.");
+
+    }
+
+
+    // Search a place using OpenStreetMap Nominatim
+
+    async function searchLocation(placeName) {
+
+        const query = placeName + ", Chikodi, Karnataka, India";
+
+        const url =
+            "https://nominatim.openstreetmap.org/search?format=json&limit=5&q="
+            + encodeURIComponent(query);
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Location search service unavailable.");
+        }
+
+        const results = await response.json();
+
+        if (!results.length) {
+            throw new Error("Location not found. Try another place name.");
+        }
+
+        // Prefer a result within the Chikodi area.
+        const result = results.find(item => {
+
+            const lat = Number(item.lat);
+            const lon = Number(item.lon);
+
+            return lat > 16.35 &&
+                   lat < 16.52 &&
+                   lon > 74.50 &&
+                   lon < 74.72;
+
+        });
+
+        if (!result) {
+            throw new Error(
+                "No matching result found inside the selected Chikodi area."
+            );
+        }
+
+        return {
+            name: result.display_name,
+            lat: Number(result.lat),
+            lon: Number(result.lon)
+        };
+
+    }
+
+
+    // Find route between source and destination
+
+    async function findRoute() {
+
+        const sourceName =
+            document.getElementById("sourceLocation").value.trim();
+
+        const destinationName =
+            document.getElementById("destinationLocation").value.trim();
+
+        if (!sourceName || !destinationName) {
+
+            showMessage("Please enter both source and destination.");
+
+            return;
+
+        }
+
+        try {
+
+            showMessage("Searching for source and destination...");
+
+            const source = await searchLocation(sourceName);
+
+            const destination = await searchLocation(destinationName);
+
+
+            // Remove previous markers and route
+
+            if (sourceMarker) map.removeLayer(sourceMarker);
+
+            if (destinationMarker) map.removeLayer(destinationMarker);
+
+            if (routeLayer) map.removeLayer(routeLayer);
+
+
+            // Source marker
+
+            sourceMarker = L.marker(
+                [source.lat, source.lon]
+            ).addTo(map);
+
+            sourceMarker.bindPopup(
+                "<b>Source</b><br>" + source.name
+            );
+
+
+            // Destination marker
+
+            destinationMarker = L.marker(
+                [destination.lat, destination.lon]
+            ).addTo(map);
+
+            destinationMarker.bindPopup(
+                "<b>Destination</b><br>" + destination.name
+            );
+
+
+            showMessage("Calculating road route...");
+
+
+            // OSRM road routing service
+
+            const routeURL =
+                "https://router.project-osrm.org/route/v1/driving/"
+                + source.lon + "," + source.lat + ";"
+                + destination.lon + "," + destination.lat
+                + "?overview=full&geometries=geojson";
+
+
+            const response = await fetch(routeURL);
+
+            if (!response.ok) {
+                throw new Error("Routing service unavailable.");
+            }
+
+            const data = await response.json();
+
+            if (!data.routes || !data.routes.length) {
+                throw new Error("No road route found.");
+            }
+
+
+            const route = data.routes[0];
+
+            const coordinates =
+                route.geometry.coordinates.map(point => [
+                    point[1],
+                    point[0]
+                ]);
+
+
+            // Draw route on map
+
+            routeLayer = L.polyline(
+                coordinates,
+                {
+                    color: "#2386B0",
+                    weight: 6,
+                    opacity: 0.85
+                }
+            ).addTo(map);
+
+
+            map.fitBounds(routeLayer.getBounds(), {
+                padding: [35, 35]
+            });
+
+
+            const distance =
+                (route.distance / 1000).toFixed(2);
+
+            const duration =
+                Math.round(route.duration / 60);
+
+
+            showMessage(
+                "Route found! Distance: " + distance +
+                " km | Estimated driving time: " +
+                duration + " minutes."
+            );
+
+        }
+
+        catch (error) {
+
+            showMessage(error.message);
+
+        }
+
+    }
+
+
+    // Locate driver's current GPS position
+
+    function locateDriver() {
+
+        if (!navigator.geolocation) {
+
+            showMessage("GPS is not supported by this browser.");
+
+            return;
+
+        }
+
+        showMessage("Requesting GPS permission...");
+
+        navigator.geolocation.getCurrentPosition(
+
+            function(position) {
+
+                const lat = position.coords.latitude;
+
+                const lon = position.coords.longitude;
+
+
+                if (driverMarker) {
+
+                    driverMarker.setLatLng([lat, lon]);
+
+                } else {
+
+                    driverMarker = L.marker(
+                        [lat, lon]
+                    ).addTo(map);
+
+                }
+
+
+                driverMarker.bindPopup(
+                    "Current ambulance / driver location"
+                );
+
+                map.setView([lat, lon], 16);
+
+                showMessage(
+                    "GPS location received successfully."
+                );
+
+            },
+
+            function(error) {
+
+                showMessage(
+                    "GPS error: " + error.message
+                );
+
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 5000
+            }
+
+        );
+
+    }
+
+
+    // Continuous GPS tracking
+
+    function startLiveGPS() {
+
+        if (!navigator.geolocation) {
+
+            showMessage("GPS is not supported.");
+
+            return;
+
+        }
+
+        if (gpsWatchId !== null) {
+
+            navigator.geolocation.clearWatch(gpsWatchId);
+
+        }
+
+        gpsWatchId = navigator.geolocation.watchPosition(
+
+            function(position) {
+
+                const lat = position.coords.latitude;
+
+                const lon = position.coords.longitude;
+
+
+                if (driverMarker) {
+
+                    driverMarker.setLatLng([lat, lon]);
+
+                } else {
+
+                    driverMarker = L.marker(
+                        [lat, lon]
+                    ).addTo(map);
+
+                }
+
+                driverMarker.bindPopup(
+                    "Live driver GPS location"
+                );
+
+            },
+
+            function(error) {
+
+                showMessage(
+                    "Live GPS error: " + error.message
+                );
+
+            },
+
+            {
+                enableHighAccuracy: true,
+                maximumAge: 3000,
+                timeout: 15000
+            }
+
+        );
+
+    }
+
+
+    // Find hospitals and medical facilities around Chikodi
+
+    async function loadHospitals() {
+
+        showMessage("Searching nearby hospitals...");
+
+        const query = `
+            [out:json][timeout:25];
+            (
+                node["amenity"~"hospital|clinic"](around:7000,16.428,74.60);
+                way["amenity"~"hospital|clinic"](around:7000,16.428,74.60);
+                relation["amenity"~"hospital|clinic"](around:7000,16.428,74.60);
+            );
+            out center tags;
+        `;
+
+        try {
+
+            const response = await fetch(
+                "https://overpass-api.de/api/interpreter",
+                {
+                    method: "POST",
+                    body: query
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Hospital search service unavailable.");
+            }
+
+            const data = await response.json();
+
+            hospitalMarkers.forEach(marker => {
+                map.removeLayer(marker);
+            });
+
+            hospitalMarkers = [];
+
+            const hospitalList =
+                document.getElementById("hospitalList");
+
+            hospitalList.innerHTML = "";
+
+
+            if (!data.elements.length) {
+
+                hospitalList.innerHTML =
+                    "<li>No hospitals found in the map data.</li>";
+
+                showMessage("No medical facilities found.");
+
+                return;
+
+            }
+
+
+            data.elements.forEach(place => {
+
+                const lat = place.lat ?? place.center?.lat;
+
+                const lon = place.lon ?? place.center?.lon;
+
+                if (lat === undefined || lon === undefined) {
+                    return;
+                }
+
+                const name =
+                    place.tags.name || "Unnamed medical facility";
+
+                const marker = L.marker([lat, lon]).addTo(map);
+
+                marker.bindPopup(
+                    "<b>🏥 " + name + "</b>"
+                );
+
+                hospitalMarkers.push(marker);
+
+                const listItem = document.createElement("li");
+
+                listItem.textContent = name;
+
+                hospitalList.appendChild(listItem);
+
+            });
+
+
+            showMessage(
+                hospitalMarkers.length +
+                " medical facilities loaded from OpenStreetMap."
+            );
+
+        }
+
+        catch (error) {
+
+            showMessage(error.message);
+
+        }
+
+    }
+
+
+    // Adjust map after page loads
+
+    setTimeout(function() {
+
+        map.invalidateSize();
+
+    }, 500);
+
+</script>
+
+</body>
+</html>
